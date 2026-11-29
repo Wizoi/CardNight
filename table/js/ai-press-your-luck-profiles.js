@@ -119,7 +119,24 @@ const PressYourLuckAIProfiles = (function () {
     // fold check entirely for as long as a player is still sitting on just
     // their initial deal.
     const isOpeningRound = player.hand.length <= cfg.initialDeal.faceUp.length;
-    const roomToImprove = Math.max(0, 4 - player.hand.length);
+    // This game has no fixed card-count ceiling -- a hand can keep taking
+    // hits well past 3-4 cards, so the flat "4 minus hand size" allowance
+    // above decayed far too fast: by just the SECOND card (one voluntary
+    // hit taken) it had already dropped to half its starting value.
+    // Reported directly with a screenshot: 3 of 5 AI seats folded a
+    // second-card, low-busted hand (distance ~9 from the still-very-alive
+    // high target) facing a 50-cent bet -- verified this blew every single
+    // profile's fold bar, not just a loose or tight outlier. The user's
+    // own framing: "we only got 2 cards, no way they should all be
+    // folding," plus missed strategies (riding a busted-low hand for the
+    // high side alone, or just calling a cheap bet to see who else drops
+    // rather than folding outright). Scaled by hits actually taken
+    // (voluntary decisions made with no improvement yet) rather than raw
+    // hand size, and decays much more slowly -- still reaches 0 (the
+    // original tight bar) for a hand that's taken several hits with
+    // nothing to show for it, just not after only one.
+    const hitsTaken = player.hand.length - cfg.initialDeal.faceUp.length;
+    const roomToImprove = Math.max(0, 9 - hitsTaken * 1.5);
     // potOddsChanceBonus's units are "categories per unknown card" in
     // every other family -- this game measures distance in raw target
     // units instead, a much coarser scale, so the bonus is scaled up (x3)
