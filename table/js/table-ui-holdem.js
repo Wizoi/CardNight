@@ -107,11 +107,26 @@ const TableUIHoldem = (function () {
       const toCallDollars = ChipEconomy.chipsToDollars(br.currentBetChips - br.committed[human.id]);
       const maxRaise = HoldemRules.maxRaiseDollars(gvs.state, human.id);
       const raiseStep = gvs.state.raiseIncrementDollars;
+      // This family's own house rule is genuinely uncapped betting (no
+      // fixed $2 max the way every ante-based family has) -- a single
+      // flat "+$1" button meant a human could only ever raise one small
+      // step at a time, while the AI can jump straight to a confident
+      // multi-tier raise in one action (see AIProfiles.scaledRaiseDollars).
+      // Reported directly: "I'm limited to raise of $1, but the AI can
+      // raise to any amount." A free-form amount, clamped to the real
+      // min/max (HoldemRules.submitBet clamps server-side regardless, but
+      // the input itself should reflect the true range), matches the
+      // house rule instead of forcing many repeated min-raise clicks.
       el.actionPanel.innerHTML = `
         <div>Betting round — to call: ${money(toCallDollars)}</div>
         <button data-bet-fold>Fold</button>
         <button data-bet-call>${toCallDollars > 0 ? `Call ${money(toCallDollars)}` : "Check"}</button>
-        ${maxRaise > 0 ? `<button data-bet-raise="${raiseStep}">Raise +${money(raiseStep)}</button>` : ""}
+        ${
+          maxRaise > 0
+            ? `<input type="number" id="holdem-raise-input" min="${raiseStep}" max="${maxRaise}" step="${raiseStep}" value="${raiseStep}" />
+               <button data-bet-raise-input>Raise</button>`
+            : ""
+        }
       `;
       return;
     }
@@ -125,7 +140,11 @@ const TableUIHoldem = (function () {
       if (e.target.id === "deal-next-hand-btn") return orchestrator.dealNextHand();
       if (e.target.hasAttribute("data-bet-fold")) return orchestrator.humanBet("fold");
       if (e.target.hasAttribute("data-bet-call")) return orchestrator.humanBet("call");
-      if (e.target.hasAttribute("data-bet-raise")) return orchestrator.humanBet("raise", Number(e.target.getAttribute("data-bet-raise")));
+      if (e.target.hasAttribute("data-bet-raise-input")) {
+        const input = el.actionPanel.querySelector("#holdem-raise-input");
+        const value = input ? Number(input.value) || 0 : 0;
+        return orchestrator.humanBet("raise", value);
+      }
     };
   }
 
