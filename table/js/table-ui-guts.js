@@ -1,6 +1,6 @@
 "use strict";
 
-// Table-view rendering for the open-loop Guts engine (Deep or Double
+// Table-view rendering for the open-loop Guts engine (Deeper Double
 // Screw, 3 Buy 5 / 5 Buy 5, Four-Two-Two). No betting rounds and no
 // per-street reveals -- every player's hand is either fully hidden
 // (while everyone's still deciding) or fully shown (once the round's

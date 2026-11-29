@@ -1736,7 +1736,7 @@ const TableFX = (function () {
       return `<div class="pv-no-variants">✓ Standard House Rules — Ready to Deal Immediately</div>`;
     }
     const current = ensureInlineVariants(entry);
-    // A choice can declare `fitsPlayerCount(n)` (e.g. Deep or Double
+    // A choice can declare `fitsPlayerCount(n)` (e.g. Deeper Double
     // Screw / 3-5-7 Guts's dummy hand, which the engine silently skips
     // dealing at all once it doesn't fit one deck) -- real bug, reported
     // directly after live play (2026-11-23): nothing ever told the dealer

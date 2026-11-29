@@ -52,7 +52,7 @@ either way.
 > a table of AI opponents, each with their own distinct playing style, and
 > work through 27 different home-poker variants: classic Texas Hold'em
 > relatives (Omaha, Seattle, Boise, Jersey Hold'em), stud games (Daytime
-> Baseball, Follow the Queen, Seven and What Makes It), guts games (Deep or
+> Baseball, Follow the Queen, Seven and What Makes It), guts games (Deeper
 > Double Screw, 3-5-7 Guts), and more.
 >
 > This is a play-chips game. There is no real-money wagering, no purchase

@@ -3,7 +3,7 @@
 // Table-view rendering for Pair of Jacks, Trips to Win. Standard draw-
 // poker board: hands are private the whole hand (revealed only at
 // showdown), and the draw itself uses the same click-a-card-to-select
-// pattern already established for 3 Buy 5's exchange and Deep or Double
+// pattern already established for 3 Buy 5's exchange and Deeper Double
 // Screw's passing.
 const TableUIDrawPoker = (function () {
   function cardMarkup(card, faceDown) {

@@ -670,7 +670,7 @@ const TableNight = (function () {
 
   // variantChoices is an optional {key: value} object matching whatever the
   // chosen game's own variantOptions declare (see game-registry.js) -- a
-  // dealer's-choice pick made before the hand starts, e.g. Deep or Double
+  // dealer's-choice pick made before the hand starts, e.g. Deeper Double
   // Screw's extra flip-up wildcard count. Games with no variantOptions just
   // ignore an omitted/empty object (createOrchestrator's applyVariants is a
   // no-op without one).
