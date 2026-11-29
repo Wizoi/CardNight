@@ -42,7 +42,12 @@ function run() {
   // is only offered again on a genuinely later turn, at the top price.
   {
     const players = mkPlayers(2);
-    const state = PressYourLuckRules.createHandState(players, 0, settings, SEVEN_TWENTYSEVEN_CONFIG, 0);
+    // Buy-backs/flex-10 only get offered at all when kitchenSink is on
+    // (2026-11-29: it's the umbrella toggle for the whole buy-mechanics
+    // package now, not just the both-targets bonus) -- this test is
+    // specifically exercising that package, so it has to turn it on.
+    const kitchenSinkCfg = Object.assign({}, SEVEN_TWENTYSEVEN_CONFIG, { kitchenSink: true });
+    const state = PressYourLuckRules.createHandState(players, 0, settings, kitchenSinkCfg, 0);
     skipInitialAndBetting(state);
 
     let r1 = PressYourLuckRules.resolveHitOrStand(state, "p0", "hit");
@@ -71,7 +76,7 @@ function run() {
   // exhausted -- the exact reported bug.
   {
     const players = mkPlayers(2);
-    const cfg = Object.assign({}, SEVEN_TWENTYSEVEN_CONFIG, { buyBack: { priceScheduleDollars: [1, 2, 3], maxBuys: 2 } });
+    const cfg = Object.assign({}, SEVEN_TWENTYSEVEN_CONFIG, { kitchenSink: true, buyBack: { priceScheduleDollars: [1, 2, 3], maxBuys: 2 } });
     const state = PressYourLuckRules.createHandState(players, 0, settings, cfg, 0);
     players[0].buyBacksUsed = 2;
     skipInitialAndBetting(state);
@@ -80,6 +85,23 @@ function run() {
     check("the forced 10 is drawn", result.dealtCard.rank === "10");
     check("still pauses for the flex-ten decision with buy-backs exhausted", result.needsBuyBack === true);
     check("canPayFlexTen confirms the flex option is genuinely available", PressYourLuckRules.canPayFlexTen(state, "p0") === true);
+  }
+
+  // Corrected 2026-11-29: Kitchen Sink is the umbrella for the whole buy
+  // package (buy-backs, the flex-10 purchase, AND the both-targets bonus),
+  // not just the bonus alone. With it off -- the true base game -- NONE
+  // of those should be offered at all, even though buyBack/
+  // flexTenPriceDollars are still defined as static price data on the
+  // config object itself.
+  {
+    const players = mkPlayers(2);
+    const state = PressYourLuckRules.createHandState(players, 0, settings, SEVEN_TWENTYSEVEN_CONFIG, 0);
+    skipInitialAndBetting(state);
+    state.deck.unshift({ rank: "10", suit: "H" });
+    const result = PressYourLuckRules.resolveHitOrStand(state, "p0", "hit");
+    check("a dealt 10 draws normally with Kitchen Sink off", result.dealtCard.rank === "10");
+    check("no buy-back/flex-ten decision is offered with Kitchen Sink off", result.needsBuyBack === false);
+    check("canPayFlexTen is false with Kitchen Sink off even on a fresh 10", PressYourLuckRules.canPayFlexTen(state, "p0") === false);
   }
 
   return summary("rules-press-your-luck");

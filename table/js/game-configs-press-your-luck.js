@@ -53,16 +53,22 @@ const SEVEN_TWENTYSEVEN_CONFIG = {
   // CHAINED decision (buy the $1 replacement, and if it's still eligible,
   // you're immediately offered the $2 one, then the $3 one, not just one
   // buy-back per newly-dealt card). A bought-back card is replaced and
-  // dealt face up again, same as any other dealt card here.
+  // dealt face up again, same as any other dealt card here. The price
+  // schedule itself is always defined here, but rules-press-your-luck.js
+  // only actually OFFERS a buy-back (or the flex-10 purchase just below)
+  // when gameConfig.kitchenSink is also on -- see that field's own comment.
   buyBack: { priceScheduleDollars: [1, 2, 3], maxBuys: 3 },
-  // games.md: "Optional rule -- Kitchen Sink: Dealer's choice whether this
-  // is in play" -- the base game doesn't have it; a real variantOptions
-  // toggle in game-registry.js overrides this via applyVariants. Was
-  // previously hardcoded true with no dealer's-choice prompt at all (a real
-  // gap, reported directly alongside a broader "which games ask about
-  // which variant" review), so this default now matches the documented
-  // base game rather than the add-on.
-  kitchenSink: false, // exactly 7 for low AND exactly 27 for high at once wins the whole pot outright, when turned on
+  // Corrected 2026-11-29, per the user directly: "Kitchen Sink" isn't just
+  // the both-targets-at-once bonus -- it's the umbrella name for the WHOLE
+  // set of buy mechanics together (buying a flexible 10, buying back a
+  // card early or late, and the "ultimate" both-targets win). Previously
+  // this flag only gated the bonus payout itself while buyBack/
+  // flexTenPriceDollars above were always active regardless -- a real
+  // mismatch with the actual house rule. Now this is the single switch:
+  // off, and NONE of buy-back/flex-10/the both-targets bonus are offered
+  // at all (the true base game); on, and all three come as one package,
+  // same as a dealer actually calling "Kitchen Sink" at a real table.
+  kitchenSink: false,
   tieBreak: "split", // standard house default -- no exception documented for this game
   // Confirmed by the user 2026-08-26 (games.md itself doesn't restate a
   // betting field or ending condition for this game): real betting same

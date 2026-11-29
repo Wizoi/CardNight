@@ -26,8 +26,8 @@
 //     anteDollars?: number,        // overrides settings.anteDollars (7-27's 25c default)
 //     initialDeal: { faceUp: bool[] },  // one entry per initial card dealt to every player
 //     dealtCardsFaceUp: bool,      // whether cards drawn during the main hit/stand loop are face up
-//     buyBack: null | { priceScheduleDollars: number[], maxBuys: number },  // 7-27's "down the river"
-//     kitchenSink: bool,           // 7-27: hitting both targets exactly at once wins the WHOLE pot outright
+//     buyBack: null | { priceScheduleDollars: number[], maxBuys: number },  // 7-27's "down the river" -- only offered when kitchenSink is also on
+//     kitchenSink: bool,           // 7-27's umbrella toggle: buy-backs, the flex-10 purchase, AND hitting both targets at once winning the whole pot, all as one package
 //     tieBreak: 'split' | 'fewestCards',  // 5.5-21 is the one exception to the usual even-split default
 //     bettingEnabled?: bool,       // 5.5-21: real call/raise/fold betting (see above); falsy elsewhere means ante-only
 //   }
@@ -92,7 +92,7 @@ const PressYourLuckRules = (function () {
       }
     }
     const lastFaceUp = gameConfig.initialDeal.faceUp[gameConfig.initialDeal.faceUp.length - 1];
-    if (lastFaceUp && gameConfig.buyBack) {
+    if (lastFaceUp && gameConfig.kitchenSink && gameConfig.buyBack) {
       state.status = "dealingInitialBuyback";
     } else if (gameConfig.bettingEnabled) {
       state.status = "betting";
@@ -161,7 +161,7 @@ const PressYourLuckRules = (function () {
   const MAX_BUYBACKS_PER_TURN = 2;
   function canBuyBackNow(state, playerId) {
     const cfg = state.gameConfig;
-    if (!cfg.buyBack) return false;
+    if (!cfg.kitchenSink || !cfg.buyBack) return false;
     const player = getPlayer(state, playerId);
     const card = player.hand[player.hand.length - 1];
     return (
@@ -183,7 +183,7 @@ const PressYourLuckRules = (function () {
   // flexibility has to be bought explicitly like this instead.
   function canPayFlexTen(state, playerId) {
     const priceDollars = state.gameConfig.flexTenPriceDollars;
-    if (!priceDollars) return false;
+    if (!state.gameConfig.kitchenSink || !priceDollars) return false;
     const player = getPlayer(state, playerId);
     const card = player.hand[player.hand.length - 1];
     return !!card && card.rank === "10" && !card.flexTen;

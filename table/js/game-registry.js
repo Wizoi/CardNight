@@ -409,10 +409,10 @@ const GameRegistry = (function () {
       variantOptions: [
         {
           key: "kitchenSink",
-          label: "Kitchen Sink (exactly 7 low AND 27 high at once)",
+          label: "Kitchen Sink (buy-backs, flex-10, and the both-targets win)",
           choices: [
-            { value: false, label: "Off (base game)" },
-            { value: true, label: "On — a Kitchen Sink wins the whole pot outright" },
+            { value: false, label: "Off (base game — no buying anything)" },
+            { value: true, label: "On — buy-backs, buy a flexible 10, and a Kitchen Sink wins the whole pot outright" },
           ],
           default: false,
         },
