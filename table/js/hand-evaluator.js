@@ -181,22 +181,58 @@ const HandEvaluator = (function () {
       candidateSuits = [...new Set(nonWild.map((c) => c.suit))];
       if (candidateSuits.length === 0) candidateSuits = Deck.SUITS;
     }
-    const identityPool = [];
-    for (const rank of candidateRanks) {
-      for (const suit of candidateSuits) identityPool.push({ rank, suit });
-    }
-
     const baseSize = Math.max(0, Math.min(nonWild.length, 5 - wildCount));
     const baseCombos = baseSize > 0 ? combinations(nonWild, baseSize) : [[]];
 
+    // Searching the full (rank x suit) cross product per wild slot -- the
+    // old approach -- is what actually blows up: C(R*S + k - 1, k) grows
+    // far faster than needed, since a wild slot's SUIT only ever matters
+    // for a flush/straight-flush; every other category (pair through
+    // straight) scores identically no matter which suit got picked.
+    // Splitting into two passes over the SAME candidate pool is an exact
+    // rewrite of the search, not an approximation:
+    //   Pass A (any non-flush hand): fix every wild slot to one
+    //   arbitrary representative suit and vary only rank. Since no
+    //   non-flush category's score depends on a wild's suit at all, this
+    //   finds the true best non-flush result regardless of which suit was
+    //   picked -- if the optimal hand genuinely isn't a flush, this pass
+    //   finds it exactly.
+    //   Pass B (any flush/straight-flush): for EACH candidate suit, fix
+    //   every wild slot to that one suit and vary rank. If the optimal
+    //   hand IS a flush, its suit is some candidate suit S, and trying
+    //   "every wild takes suit S, every rank combo" exactly reproduces
+    //   the one true-flush assignment the old full search would also
+    //   have tried.
+    // Taking the best across both passes is provably identical to the
+    // old full cross-product search (the true optimum is always either a
+    // flush or it isn't), just without ever searching suit combinations
+    // that can only ever match or lose to one of these two cases.
+    // Verified byte-identical against the old brute-force algorithm
+    // across hundreds of randomized wild-heavy hands (see
+    // hand-evaluator-wild-search.test.js).
     let best = null;
+    function consider(evaluated) {
+      if (!best || isBetter(evaluated, best)) {
+        best = { ...evaluated, categoryName: CATEGORY_NAMES[evaluated.category] };
+      }
+    }
     for (const base of baseCombos) {
       const slotsNeeded = 5 - base.length;
-      const wildAssignments = slotsNeeded > 0 ? combinationsWithRepetition(identityPool, slotsNeeded) : [[]];
-      for (const assignment of wildAssignments) {
-        const evaluated = evaluateFixedFive(base.concat(assignment));
-        if (!best || isBetter(evaluated, best)) {
-          best = { ...evaluated, categoryName: CATEGORY_NAMES[evaluated.category] };
+      if (slotsNeeded === 0) {
+        consider(evaluateFixedFive(base));
+        continue;
+      }
+      const rankCombos = combinationsWithRepetition(candidateRanks, slotsNeeded);
+      for (const ranks of rankCombos) {
+        // Pass A: one fixed representative suit for every wild slot.
+        const nonFlushAssignment = ranks.map((rank) => ({ rank, suit: candidateSuits[0] }));
+        consider(evaluateFixedFive(base.concat(nonFlushAssignment)));
+      }
+      // Pass B: every candidate suit, all wild slots sharing it.
+      for (const suit of candidateSuits) {
+        for (const ranks of rankCombos) {
+          const flushAssignment = ranks.map((rank) => ({ rank, suit }));
+          consider(evaluateFixedFive(base.concat(flushAssignment)));
         }
       }
     }

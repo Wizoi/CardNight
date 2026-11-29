@@ -2,7 +2,7 @@
 
 // Permanent regression coverage for a class of bug this project has hit
 // more than once: an escalating Guts-family cycle that can mathematically
-// never reach a solo winner (every prior fix for this -- Deep or Double
+// never reach a solo winner (every prior fix for this -- Deeper Double
 // Screw's lowestCardWild categoryShift retune, 3-5-7 Guts's own shift,
 // the aggressive-archetype stay-in-bar fix -- was discovered empirically,
 // then never locked in as a committed test, so a later unrelated change
@@ -182,6 +182,19 @@ function run() {
   for (const config of [DEEPER_DOUBLE_SCREW_CONFIG, THREE_BUY_FIVE_CONFIG, FOUR_TWO_TWO_CONFIG, THREE_FIVE_SEVEN_GUTS_CONFIG]) {
     for (let n = 5; n <= 8; n++) {
       assertConverges(`${config.id} @ ${n} players`, () => runGutsCycle(config, n, MAX_ROUNDS));
+    }
+  }
+
+  // Real bug, reported directly from live play (2026-11-29): with the
+  // optional flip-up wildcards actually turned on, the pot climbed into
+  // the hundreds of millions without the cycle ever resolving -- the
+  // original categoryShift sweep above only ever validated
+  // flipWildcardCount: 0. See game-configs-guts.js's own comment on
+  // DEEPER_DOUBLE_SCREW_CONFIG.categoryShift for the full re-sweep.
+  for (const flipWildcardCount of [1, 2]) {
+    const cfg = Object.assign({}, DEEPER_DOUBLE_SCREW_CONFIG, { flipWildcardCount });
+    for (let n = 5; n <= 8; n++) {
+      assertConverges(`deeperDoubleScrew (flipWildcardCount: ${flipWildcardCount}) @ ${n} players`, () => runGutsCycle(cfg, n, MAX_ROUNDS));
     }
   }
 

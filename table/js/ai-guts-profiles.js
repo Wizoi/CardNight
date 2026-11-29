@@ -16,7 +16,7 @@ const GutsAIProfiles = (function () {
   //
   // A fixed category bar also doesn't scale with hand size: a pair is
   // unremarkable in a 7-card hand (most random 7-card hands have one) but a
-  // real signal in a 3-4 card hand. `gameConfig.categoryShift` (Deep or
+  // real signal in a 3-4 card hand. `gameConfig.categoryShift` (Deeper
   // Double Screw's 6-7 card hands use +2) raises every profile's bar so
   // "stay in" stays a genuine, discriminating decision regardless of deal
   // size — without it, an escalating cycle with several bigger-handed
@@ -64,7 +64,13 @@ const GutsAIProfiles = (function () {
 
   function decideStayIn(player, state, profile) {
     const hand = GutsRules.evaluateHand(state, player);
-    const shift = (state.gameConfig.categoryShift || 0) + potRiskShift(state, profile);
+    // categoryShift is usually a flat number, but Deeper Double Screw's
+    // optional flip-up wildcards need it to scale with how many got
+    // called (see game-configs-guts.js) -- support both shapes rather
+    // than forcing every other Guts config to wrap an unchanging number
+    // in a function too.
+    const baseShift = typeof state.gameConfig.categoryShift === "function" ? state.gameConfig.categoryShift(state.gameConfig) : state.gameConfig.categoryShift;
+    const shift = (baseShift || 0) + potRiskShift(state, profile);
     let staying;
     if (hand.category > HandEvaluator.CATEGORY.HIGH_CARD || shift > 0) {
       staying = hand.category >= profile.gutsMinCategoryToStay + shift;

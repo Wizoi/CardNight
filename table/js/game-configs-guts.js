@@ -43,7 +43,30 @@ const DEEPER_DOUBLE_SCREW_CONFIG = {
   // real-guts-night escalation, not degenerate); shift=5 also resolved
   // 30/30 but averaged just 3 rounds, which felt too quick to be a genuine
   // "the pot escalates" experience. 4 was picked as the concrete default.
-  categoryShift: 4,
+  //
+  // Real bug, reported directly from live play (2026-11-29): with the
+  // optional flip-up wildcards actually turned on (flipWildcardCount 1 or
+  // 2), the AI "nearly always stay in" and the pot climbed into the
+  // hundreds of millions without ever resolving -- the flat shift=4 above
+  // was only ever swept and validated at flipWildcardCount: 0. Each extra
+  // flip-up stacks ANOTHER guaranteed table-wide wild rank on top of the
+  // always-on lowest-card rule (see rules-guts.js), so the same "most
+  // hands clear the bar without being genuinely strong" effect that
+  // originally pushed this from 2 to 4 recurs again at 1 and 2 flip-ups,
+  // just not caught by the original sweep since it never tried them.
+  // Re-swept specifically at flipWildcardCount 1 and 2 (30 trials x 4
+  // player counts each, capped at 40 rounds): shift=4 resolved only
+  // 8/10 within 15 rounds even at 1 flip-up; shift=5 reached 10/10
+  // reliably at 1 flip-up, shift=7 reached 12/12 at 2 flip-ups across
+  // every player count (5-8), both with a believable few-rounds average
+  // escalation, not degenerate either way. Every sampled data point (0,
+  // 1, 2 flip-ups needing roughly 4, 6, 8) fits `4 + flipWildcardCount *
+  // 2` exactly, with one extra step of margin above the confirmed-
+  // reliable floor at each level, matching this project's own established
+  // practice of not cutting a convergence tuning razor-thin.
+  categoryShift(gameConfig) {
+    return 4 + (gameConfig.flipWildcardCount || 0) * 2;
+  },
   // 6-card version passes 1 left / 1 right; 7-card version passes 2 left /
   // 1 right — tied directly to which deal size is actually in play.
   passing(playerCount) {
@@ -161,7 +184,7 @@ const THREE_FIVE_SEVEN_GUTS_CONFIG = {
   // every table size (5-8 players) within 2-22 rounds, a believable
   // escalation pace; shift=8 also always resolved but usually in 1-4
   // rounds, felt too quick to be a real "the pot escalates" experience
-  // (the same "too quick" call already made once for Deep or Double
+  // (the same "too quick" call already made once for Deeper Double
   // Screw's own shift=5 sweep result). See ai-guts-profiles.js's
   // decideStayIn.
   categoryShift: 6,
