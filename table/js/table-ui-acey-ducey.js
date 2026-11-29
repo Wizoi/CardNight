@@ -70,10 +70,23 @@ const TableUIAceyDucey = (function () {
     if (gvs.pending && gvs.pending.kind === "bet" && gvs.pending.playerId === humanId) {
       const info = AceyDuceyRules.gapInfo(gvs.state.shownCards);
       const potDollars = ChipEconomy.chipsToDollars(gvs.state.pot);
+      // The bet can never exceed the pot OR what's actually in the human's
+      // wallet (rules-acey-ducey.js's resolveBet already clamps to both --
+      // this just makes the UI's own displayed ceiling and the input's
+      // max= attribute match that reality, instead of only reflecting the
+      // pot. Without this, a bigger pot than the player's own stack showed
+      // an affordable-looking "Max bet" that wasn't actually affordable,
+      // and the plain <input max=...> attribute alone never blocks
+      // submission anyway (there's no <form>/validity check here), so a
+      // player really could type and submit more than they had -- reported
+      // directly: it silently resolved as an all-in instead, which is the
+      // right outcome mechanically, just a surprising one with no warning.
+      const humanPlayer = gvs.players.find((p) => p.id === humanId);
+      const maxBetDollars = Math.min(potDollars, ChipEconomy.chipsToDollars(humanPlayer.wallet.chips));
       const noGapNote = info.gap === 0 ? " (no possible winning bet — adjacent ranks or a pair)" : "";
       el.actionPanel.innerHTML = `
-        <div>Bet that the next card falls between your two shown cards${noGapNote}. Max bet: ${money(potDollars)}.</div>
-        <input type="number" id="acey-bet-input" min="0" max="${potDollars}" step="0.25" value="0" />
+        <div>Bet that the next card falls between your two shown cards${noGapNote}. Max bet: ${money(maxBetDollars)}.</div>
+        <input type="number" id="acey-bet-input" min="0" max="${maxBetDollars}" step="0.25" value="0" />
         <button data-bet-submit>Bet</button>
         <button data-bet-pass>Pass</button>
       `;
