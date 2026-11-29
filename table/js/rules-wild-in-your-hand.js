@@ -3,7 +3,7 @@
 // Wild in Your Hand -- games.md's newest Guts entry, and a genuinely different
 // shape from the rest of the family (see rules-guts.js's own "ante only, no
 // raise/max-bet structure at all" framing -- this game breaks that). After
-// the deal and a Deep-or-Double-Screw-style passing step, a shared 6-card
+// the deal and a Deeper-Double-Screw-style passing step, a shared 6-card
 // pyramid (rows of 1, 2, 3) is revealed one row at a time, each followed by
 // a REAL flat call-or-fold betting round (50c, matching the ante -- no
 // raising at all, so this reuses none of BettingEngine's round machinery,
@@ -134,7 +134,7 @@ const WildInYourHandRules = (function () {
     return state;
   }
 
-  // --- Passing (identical shape to Deep or Double Screw's, own copy since
+  // --- Passing (identical shape to Deeper Double Screw's, own copy since
   // this engine's state shape and escalation semantics diverge too much
   // elsewhere to share rules-guts.js's version directly) ---
 

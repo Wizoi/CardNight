@@ -1,6 +1,6 @@
 "use strict";
 
-// Orchestrates the open-loop Guts engine (Deep or Double Screw, 3 Buy 5 /
+// Orchestrates the open-loop Guts engine (Deeper Double Screw, 3 Buy 5 /
 // 5 Buy 5, Four-Two-Two). No betting rounds at all -- ante only -- so the
 // only human decision points are the stay/fold declaration every round,
 // plus an optional card-exchange decision for the one game that has it.
@@ -140,7 +140,7 @@ const SessionGuts = (function () {
       else processDeclareLoop();
     }
 
-    // Deep or Double Screw's neighbor-passing: each player privately picks
+    // Deeper Double Screw's neighbor-passing: each player privately picks
     // which cards to send left/right before anyone's stay/fold decision.
     // AI seats decide instantly via the same lowest-non-wild-first heuristic
     // the old automatic version used; the human picks interactively via

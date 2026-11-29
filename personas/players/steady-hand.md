@@ -47,7 +47,7 @@ Concrete, observable things this archetype actually does at a table - not lines 
 
 Generic poker advice doesn't tell you much about how a temperament handles a guts game's escalating pot risk versus a hi-lo split's incentive to settle for half. This archetype's behavior differs meaningfully by game family:
 
-**Guts games** (3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Deep or Double Screw, Four-Two-Two) escalate risk mechanically - stay in, lose, match the pot, repeat - which is exactly the kind of pressure built to provoke The Storm's entitlement tilt or The Streak Chaser's "due for a win" reasoning.
+**Guts games** (3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Deeper Double Screw, Four-Two-Two) escalate risk mechanically - stay in, lose, match the pot, repeat - which is exactly the kind of pressure built to provoke The Storm's entitlement tilt or The Streak Chaser's "due for a win" reasoning.
 
 The Steady Hand evaluates each stay-or-fold decision fresh, against the hand actually held and the pot actually on the table, uninfluenced by how many rounds the escalation has already run or how much they've already put in. They're comfortable being the lone player who breaks the escalation by folding when the math says fold, even if it ends the hand anticlimactically, and equally comfortable being the last one standing when the numbers support it. Sunk cost from prior rounds gets no weight.
 

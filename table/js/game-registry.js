@@ -7,7 +7,7 @@
 // A game entry MAY declare `variantOptions`: an array of
 // { key, label, choices: [{value, label}], default } describing dealer's-
 // choice options games.md documents as optional on top of that game's base
-// rule (see e.g. Deep or Double Screw's flip-up wildcards, or Cincinnati/
+// rule (see e.g. Deeper Double Screw's flip-up wildcards, or Cincinnati/
 // Criss Cross's optional wildcard-rank variant). `key` must match a field
 // name on that game's own gameConfig object, since applyVariants below is
 // just a shallow merge -- no per-game translation layer needed. A game with
@@ -74,7 +74,7 @@ const GameRegistry = (function () {
     default: 0,
   };
 
-  // Deep or Double Screw / 3-5-7 Guts's shared "dummy hand" dealer's-choice
+  // Deeper Double Screw / 3-5-7 Guts's shared "dummy hand" dealer's-choice
   // variant -- an extra, unowned hand everyone who stays in must also beat.
   // Real bug, reported directly after live play (2026-11-23): "I don't see
   // it and it is never mentioned... if there are too many people to not
@@ -263,11 +263,11 @@ const GameRegistry = (function () {
       ],
       createOrchestrator: (config) => SessionCommunityStud.create({ ...config, gameConfig: applyVariants(CRISS_CROSS_CONFIG, config.variantChoices) }),
     },
-    deepOrDoubleScrew: {
-      id: "deepOrDoubleScrew",
+    deeperDoubleScrew: {
+      id: "deeperDoubleScrew",
       category: "Guts",
       premium: false,
-      name: "Deep or Double Screw",
+      name: "Deeper Double Screw",
       uiFamily: "guts",
       variantOptions: [
         {
@@ -282,7 +282,7 @@ const GameRegistry = (function () {
         },
         gutsDummyHandVariantOption(),
       ],
-      createOrchestrator: (config) => SessionGuts.create({ ...config, gameConfig: applyVariants(DEEP_OR_DOUBLE_SCREW_CONFIG, config.variantChoices) }),
+      createOrchestrator: (config) => SessionGuts.create({ ...config, gameConfig: applyVariants(DEEPER_DOUBLE_SCREW_CONFIG, config.variantChoices) }),
     },
     threeBuyFive: {
       id: "threeBuyFive",

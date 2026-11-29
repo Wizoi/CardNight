@@ -416,7 +416,7 @@
     mexicanSweat: "mexican-sweat",
     cincinnati: "cincinnati",
     crissCross: "criss-cross",
-    deepOrDoubleScrew: "deep-or-double-screw",
+    deeperDoubleScrew: "deeper-double-screw",
     threeBuyFive: "3-buy-5-5-buy-5",
     fourTwoTwo: "four-two-two",
     threeFiveSeven: "3-5-7-guts",
@@ -824,7 +824,7 @@
               .map((c, i) => {
                 // Same fit-check this options form shares with the rich
                 // picker in table-fx.js -- a choice that can't fit
-                // tonight's table (e.g. Deep or Double Screw / 3-5-7
+                // tonight's table (e.g. Deeper Double Screw / 3-5-7
                 // Guts's dummy hand) is disabled outright rather than
                 // silently no-op'ing once the hand actually deals.
                 const fits = !c.fitsPlayerCount || playerCount == null || c.fitsPlayerCount(playerCount);

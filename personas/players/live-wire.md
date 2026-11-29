@@ -74,7 +74,7 @@ Also escalates, but for a different reason.
 
 ### Guts games
 
-*Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two.*
+*Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two.*
 
 - This is the Live Wire's natural habitat — an ante-only structure that escalates the pot every time someone loses and stays in is a chaos engine by design.
 - Stays in on hands a Fortress or Calculator would drop instantly, precisely because the escalating, no-cap pot is more exciting than a small one.

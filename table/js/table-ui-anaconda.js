@@ -2,7 +2,7 @@
 
 // Table-view rendering for Anaconda. Two discard phases (7->4 pass-away,
 // then 7->5 straight discard) use the same click-a-card-to-select pattern
-// as Pair of Jacks' draw and Deep or Double Screw's passing, except this
+// as Pair of Jacks' draw and Deeper Double Screw's passing, except this
 // game requires an EXACT count selected (3, then 2) before confirming,
 // not "up to N".
 const TableUIAnaconda = (function () {

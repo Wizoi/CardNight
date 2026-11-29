@@ -66,7 +66,7 @@ Two contradictory beliefs coexist here without friction: streaks continue (the h
 
 ## Approach by game family
 
-**Guts games** (Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two) are the single worst matchup for this archetype's instincts, because Guts is *engineered* to punish loss-chasing — the pot only grows, and staying in after a loss costs strictly more each time.
+**Guts games** (Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two) are the single worst matchup for this archetype's instincts, because Guts is *engineered* to punish loss-chasing — the pot only grows, and staying in after a loss costs strictly more each time.
 
 - Riding a hot hand, they'll stay in past a rational stopping point because they feel unbeatable.
 - Mid cold-streak, they'll stay in for the opposite reason — convinced the escalating pot is about to finally be "theirs."

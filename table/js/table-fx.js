@@ -449,7 +449,7 @@ const TableFX = (function () {
         const holeEval = HandEvaluator.evaluatePartial(human.hand);
         return holeEval && holeEval.category >= 0 ? `${foldPrefix}Hole Cards: <strong>${HandEvaluator.describe(holeEval)}</strong>` : "";
       }
-      if ((gameId === "deepOrDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo" || gameId === "threeFiveSeven") && typeof GutsRules !== "undefined") {
+      if ((gameId === "deeperDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo" || gameId === "threeFiveSeven") && typeof GutsRules !== "undefined") {
         const best = GutsRules.evaluateHand(gvs.state, human);
         if (best && best.category >= 0) return `${foldPrefix}Your Hand: <strong>${HandEvaluator.describe(best)}</strong>`;
       }
@@ -790,13 +790,13 @@ const TableFX = (function () {
       return true;
     }
 
-    // ---- D. GUTS FAMILY (3-5-7 Guts, Deep or Double Screw, 3 Buy 5, Four-Two-Two): 3D Embossed IN! / OUT Medallions ----
-    if (gameId === "threeFiveSeven" || gameId === "deepOrDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo") {
+    // ---- D. GUTS FAMILY (3-5-7 Guts, Deeper Double Screw, 3 Buy 5, Four-Two-Two): 3D Embossed IN! / OUT Medallions ----
+    if (gameId === "threeFiveSeven" || gameId === "deeperDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo") {
       const canDeclareNow = gvs.pending && gvs.pending.kind === "stayDecision" && gvs.pending.playerId == null;
       const humanDecision = state.stayDecisions ? state.stayDecisions[vs.humanId] : null;
       // Real bug, reported directly after live play (2026-11-23): "it says
       // chidi has a straight flush? How is that?" -- the hand was correct
-      // (Deep or Double Screw's lowestCardWild base rule plus a flip-up
+      // (Deeper Double Screw's lowestCardWild base rule plus a flip-up
       // wildcard both applied, exactly as the engine always intended), but
       // this badge used to be an either/or: whenever a flip-up wild rank
       // was active, it showed ONLY that ("6s WILD") and hid that the
@@ -1250,7 +1250,7 @@ const TableFX = (function () {
     mexicanSweat: "7 Down Cards · Simultaneous Flip & Bet Each Street",
     cincinnati: "5 Hole Cards + 5 Community Cards · Build Best 5",
     crissCross: "4–5 Hole Cards + 5-Card Cross · Use 1 Cross Arm Only",
-    deepOrDoubleScrew: "Lowest Hole Card Wild · Simultaneous In/Out · Losers Match Pot",
+    deeperDoubleScrew: "Lowest Hole Card Wild · Simultaneous In/Out · Losers Match Pot",
     threeBuyFive: "3 Cards (5s Wild) · $1 Card Exchange · Losers Match Pot",
     fourTwoTwo: "4 Cards (2s Wild) · Stayers Draw 2 Bonus · Losers Match Pot",
     threeFiveSeven: "3 Escalating Rounds (3 Cards/3s → 5 Cards/5s → 7 Cards/7s)",
@@ -1274,7 +1274,7 @@ const TableFX = (function () {
     if (gameId === "freeEnterprise") return "enterprise";
     if (gameId === "midnightBaseball" || gameId === "daytimeBaseball" || gameId === "rainyDayBaseball") return "baseball";
     if (gameId === "fiveFiveTwentyOne" || gameId === "sevenTwentySeven" || gameId === "threeThirtyThree") return "targetSum";
-    if (gameId === "threeFiveSeven" || gameId === "deepOrDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo") return "guts";
+    if (gameId === "threeFiveSeven" || gameId === "deeperDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo") return "guts";
     if (gameId === "omaha" || gameId === "seattle" || gameId === "boise" || gameId === "jerseyHoldem") return "holdem";
     if (
       gameId === "followTheQueen" ||
@@ -1430,7 +1430,7 @@ const TableFX = (function () {
           <text x="32" y="35.5" text-anchor="middle" font-size="10" font-weight="900" fill="#18181b">★</text>
         `;
         break;
-      case "deepOrDoubleScrew":
+      case "deeperDoubleScrew":
         bgFill = "url(#embCrimson)";
         innerArt = `
           <path d="M16,16 L48,48 M48,16 L16,48" stroke="url(#embGold)" stroke-width="5" stroke-linecap="round"/>
@@ -1598,7 +1598,7 @@ const TableFX = (function () {
     mexicanSweat: { shelf: "stud", cards: "7 No-Peek Simultaneous", wilds: 3, wildTxt: "Optional Kill Card", vol: 2, volTxt: "7 Street Bets" },
     cincinnati: { shelf: "holdem", cards: "5 Hole + 5 Board", wilds: 2, wildTxt: "Optional Last Card Wild", vol: 2, volTxt: "Deep 10-Card Pool" },
     crissCross: { shelf: "holdem", cards: "4–5 Hole + 5 Iron Cross", wilds: 3, wildTxt: "Optional Center Wild", vol: 3, volTxt: "Single-Bar Lock" },
-    deepOrDoubleScrew: { shelf: "guts", cards: "3–5 Cards (In/Out)", wilds: 4, wildTxt: "Lowest Hole Card Wild", vol: 3, volTxt: "Losers Match Pot!" },
+    deeperDoubleScrew: { shelf: "guts", cards: "3–5 Cards (In/Out)", wilds: 4, wildTxt: "Lowest Hole Card Wild", vol: 3, volTxt: "Losers Match Pot!" },
     threeBuyFive: { shelf: "guts", cards: "3 Cards + $1 Buy", wilds: 3, wildTxt: "All 5s Wild", vol: 3, volTxt: "Losers Match Pot!" },
     fourTwoTwo: { shelf: "guts", cards: "4 Cards (+2 Bonus)", wilds: 4, wildTxt: "All 2s Wild", vol: 3, volTxt: "Losers Match Pot!" },
     threeFiveSeven: { shelf: "guts", cards: "3 → 5 → 7 Escalation", wilds: 5, wildTxt: "3s → 5s → 7s Wild", vol: 3, volTxt: "3-Stage Match Pot" },
@@ -1666,7 +1666,7 @@ const TableFX = (function () {
         </div>
       `;
     }
-    if (gameId === "threeFiveSeven" || gameId === "deepOrDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo") {
+    if (gameId === "threeFiveSeven" || gameId === "deeperDoubleScrew" || gameId === "threeBuyFive" || gameId === "fourTwoTwo") {
       return `
         <div class="mini-board-preview mini-guts">
           <div class="mini-medallion mini-med-in">🔥 IN!</div>

@@ -8,7 +8,7 @@ A web research pass (2026-08) cross-referenced each game against published home-
 
 ## Game Categories
 
-- **Guts:** Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two, Wild in Your Hand (New)
+- **Guts:** Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two, Wild in Your Hand (New)
 - **Stud-based:** Follow the Queen, Free Enterprise, Mexican Sweat, Anaconda (New), Seven and What Makes It (New), The Good, the Bad and the Ugly (New)
 - **Texas Hold'em variant:** Omaha / Seattle / Boise / Jersey Hold'em (New)
 - **Baseball:** Daytime Baseball, Midnight Baseball, Rainy Day Baseball
@@ -35,7 +35,7 @@ Entries marked **(New)** in their Category field aren't part of our original hou
 - [Cincinnati](#cincinnati) *(New)*
 - [Criss Cross (Iron Cross)](#criss-cross-iron-cross) *(New)*
 - [Daytime Baseball](#daytime-baseball)
-- [Deep or Double Screw](#deep-or-double-screw)
+- [Deeper Double Screw](#deeper-double-screw)
 - [Follow the Queen](#follow-the-queen)
 - [Four-Two-Two](#four-two-two) *(New)*
 - [Free Enterprise](#free-enterprise)
@@ -74,10 +74,10 @@ Entries marked **(New)** in their Category field aren't part of our original hou
 ## 3-5-7 Guts
 
 - **Category:** Guts
-- **Corrected 2026-08-30:** this entry originally described a researched "(New)" candidate (three escalating deal-and-decide rounds, with the wild rank changing out from under anyone still holding earlier cards) — not what the group actually plays. Flagged directly: escalating wildness across a fold is confusing, since a player who folded when 3s were wild has no bearing on a later round where 7s are wild instead. The real house rule is structurally a sibling of Deep or Double Screw (same shared engine: one deal, real passing, an escalating-pot stay/fold cycle with no fixed round count) rather than its own bespoke fixed-3-round shape.
+- **Corrected 2026-08-30:** this entry originally described a researched "(New)" candidate (three escalating deal-and-decide rounds, with the wild rank changing out from under anyone still holding earlier cards) — not what the group actually plays. Flagged directly: escalating wildness across a fold is confusing, since a player who folded when 3s were wild has no bearing on a later round where 7s are wild instead. The real house rule is structurally a sibling of Deeper Double Screw (same shared engine: one deal, real passing, an escalating-pot stay/fold cycle with no fixed round count) rather than its own bespoke fixed-3-round shape.
 - **Deal:** 7 cards to each player at once (6 at a full 8-player table, same deck-size scaling every other game in this family uses) — not dealt in escalating rounds.
-- **Wildcards:** 3s, 5s, AND 7s are all wild together, for the whole hand, known from the very first look at your cards — not escalating round to round. Optional dealer's-choice: add 1-2 additional flip-up wildcard(s) on top, same as Deep or Double Screw — revealed only **after passing**, so the flip-up rank never factors into what anyone chooses to pass away.
-- **Passing:** Before the stay/fold decision, everyone passes cards left and right, same as Deep or Double Screw (2 left / 1 right at the 7-card size, 1 left / 1 right at 6).
+- **Wildcards:** 3s, 5s, AND 7s are all wild together, for the whole hand, known from the very first look at your cards — not escalating round to round. Optional dealer's-choice: add 1-2 additional flip-up wildcard(s) on top, same as Deeper Double Screw — revealed only **after passing**, so the flip-up rank never factors into what anyone chooses to pass away.
+- **Passing:** Before the stay/fold decision, everyone passes cards left and right, same as Deeper Double Screw (2 left / 1 right at the 7-card size, 1 left / 1 right at 6).
 - **Betting:** Guts game — ante only, no raise/max-bet structure. Every stay/fold decision that isn't a solo winner escalates the pot; every non-winning stayer must match it to keep the cycle going. Optional dealer's-choice: a dummy hand (games.md's shared Guts variant) that everyone staying in has to beat too.
 - **Ending:** Same as every other Guts game in this family — the cycle only ends once exactly one player stays in and wins outright.
 - **Sources:** ["3-5-7 Guts" – coololdgames.com](https://www.coololdgames.com/card-games/gambling/guts/3-5-7/) (the documented, NOT the house, structure)
@@ -173,7 +173,7 @@ Entries marked **(New)** in their Category field aren't part of our original hou
 - **Variants:** Standard Baseball also has 3s and 9s wild, matching us — but ties the 3's cost to matching the current pot rather than our flat $3, and usually doesn't charge for the 9 at all. Paying for the bonus 4-card is also usually optional elsewhere, not default. Our flat fees are house customizations.
 - **Sources:** [pagat.com](https://www.pagat.com/poker/variants/baseball.html); [Wikipedia](https://en.wikipedia.org/wiki/Baseball_(poker))
 
-## Deep or Double Screw
+## Deeper Double Screw
 
 - **Category:** Guts
 - **Deal:** 6 or 7 cards, face down — pick the version based on tonight's player count, not a fixed choice: fewer players plays the 7-card version, a fuller table switches to the 6-card version so total cards dealt stays within a single 52-card deck (e.g., at 8 players the 7-card version would need 56 cards, more than a deck holds, so 8 plays the 6-card version instead). A dummy hand adds another full hand's worth of cards on top of the real players, so it needs the same per-player-count check.
@@ -313,7 +313,7 @@ Entries marked **(New)** in their Category field aren't part of our original hou
 
 - **Category:** Guts (New)
 - **Deal:** 7 cards face down to each player at 5–6 players, dropping to 6 at 7 players and 5 at a full 8-player table — a deck-size judgment call, since the 2 always-in-play Jokers (below) plus the shared 6-card pyramid have to fit alongside everyone's hand in one deck.
-- **Passing:** Same real per-player choice as Deep or Double Screw — 2 left / 1 right at the 7-card size, 1 left / 1 right at 6 or 5 cards.
+- **Passing:** Same real per-player choice as Deeper Double Screw — 2 left / 1 right at the 7-card size, 1 left / 1 right at 6 or 5 cards.
 - **Wildcards:** 2 Jokers are always in the deck for this game (54 cards, not the usual 52) — a Joker dealt into a player's own hand is simply wild, like any other Joker. On top of that, a shared pyramid of 3 rows of face-down cards sits on the table (1 card, then 2, then 3 — 6 total), revealed one row at a time, each row right before its own betting round (see Betting). A revealed pyramid card's RANK becomes wild for anyone holding that rank in their own hand — the pyramid card itself is never added to anyone's hand, it's purely a wild-rank announcement. Exception: if a revealed pyramid card is itself a Joker, it becomes a real extra wild card every player at the table may use in their own hand — a Joker has no rank for others to match, so it works directly instead.
 - **Betting:** Standard 50¢ ante (see "House rule: chips & betting"). After the deal and passing, there are 3 rounds of betting, one right after each pyramid row is revealed — each round is a flat call-or-fold: put in 50¢ (matching the ante) to stay in, or fold. No raising. Once all 3 rounds are done, everyone still in declares in or out simultaneously, same as every other Guts game.
 - **Winning:** Among players who declared "in," best 5-card poker hand (using the wild ranks/Joker revealed so far) wins the whole pot outright. Anyone who declared "in" and lost must match the ante pool — everyone's ante added together (e.g. $3.50 at 7 players and the standard 50¢ ante), not the whole pot (which also includes everyone's row-betting contributions) — to play the next hand; the pot still escalates hand over hand the same way every other Guts game's cycle does, ending only once a single player is "in" alone and wins uncontested.
@@ -327,7 +327,7 @@ None currently open — the last one (Follow the Queen's deal size) was resolved
 
 ## House rule: table size
 
-Every game in this doc is designed around a standard single poker table: **5–8 players**. Nobody's capped out of a game for having a full table — instead, a few entries adjust their deal shape to keep total cards dealt within a single 52-card deck (Deep or Double Screw, Free Enterprise, Follow the Queen, Mexican Sweat, 3-5-7 Guts, Seven and What Makes It, The Good the Bad and the Ugly, Wild in Your Hand — see each entry's Deal field). Player count is worth settling before dealing since it decides which version of these games is actually in play. **Anaconda is the one exception that can't adapt** — its full 7-card deal happens all at once before any discarding, so it genuinely doesn't fit at 8 players without a second deck; treat it as a 5–7 player game in practice.
+Every game in this doc is designed around a standard single poker table: **5–8 players**. Nobody's capped out of a game for having a full table — instead, a few entries adjust their deal shape to keep total cards dealt within a single 52-card deck (Deeper Double Screw, Free Enterprise, Follow the Queen, Mexican Sweat, 3-5-7 Guts, Seven and What Makes It, The Good the Bad and the Ugly, Wild in Your Hand — see each entry's Deal field). Player count is worth settling before dealing since it decides which version of these games is actually in play. **Anaconda is the one exception that can't adapt** — its full 7-card deal happens all at once before any discarding, so it genuinely doesn't fit at 8 players without a second deck; treat it as a 5–7 player game in practice.
 
 ## House rule: playing with Jokers
 
@@ -346,7 +346,7 @@ Chip denominations and betting limits are set by the dealer for each hand — no
 
 - **Chips:** 25-cent chips. No limit on total chips a player can hold — players can buy more if they're running low.
 - **Standard betting (most games):** 50-cent ante, 25-cent raise increment, $2 max bet per person.
-- **Guts games** (Deep or Double Screw; 3 Buy 5 / 5 Buy 5): Ante only — no raise/max-bet structure applies. The pot escalates hand over hand: any player who loses a hand (including losing against a dummy hand) must match the lost pot to play the next hand. This only ends once a single player bets and wins outright.
+- **Guts games** (Deeper Double Screw; 3 Buy 5 / 5 Buy 5): Ante only — no raise/max-bet structure applies. The pot escalates hand over hand: any player who loses a hand (including losing against a dummy hand) must match the lost pot to play the next hand. This only ends once a single player bets and wins outright.
 - **Wild in Your Hand:** The one Guts game with real betting rounds before the declare — 3 flat 50¢-or-fold rounds (matching the ante, no raising), then the usual simultaneous in/out declare. Its escalation is also gentler than the rest of the family: a declare-stage loser matches just the ante pool (everyone's ante added together) for the next hand, not the whole pot (see that entry).
 - **Omaha / Seattle / Boise / Jersey Hold'em** (Hold'em variants): $0.50 small blind, $1 big blind, no cap on bet size — standard Texas Hold'em raise rules apply (e.g., minimum raise = size of the previous bet/raise).
 - **7-27:** 25-cent ante — half the standard default (see that entry).

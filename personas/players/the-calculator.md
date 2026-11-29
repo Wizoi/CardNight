@@ -58,7 +58,7 @@ This is the tabletop's tight-aggressive (TAG) player taken to its most deliberat
 
 ## Approach across CardNight's game families
 
-**Guts games** (Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two):
+**Guts games** (Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two):
 
 - Structurally, guts is an escalating-commitment game — the pot compounds and the only exit is staying in or eating a loss that grows every round — which is the Calculator's least comfortable format.
 - Its answer is more rigor, not less: it stays in on a genuinely strong hand at any pot size, and drops out early and often on a marginal one, treating the rising stakes as a reason to scrutinize the decision harder.

@@ -3,7 +3,7 @@
 // AI decisions for Anaconda. Discarding (both rounds) keeps whatever's
 // part of a pair/group and throws the lowest lone cards first -- the same
 // spirit as every other family's simple discard/pass heuristics in this
-// project (Deep or Double Screw's passing, Pair of Jacks' draw). Betting
+// project (Deeper Double Screw's passing, Pair of Jacks' draw). Betting
 // mirrors the stud family's own shape: a player's own current best-
 // achievable hand judged against a flat bar, scaled by how many of the 5
 // reveal rounds are still left.

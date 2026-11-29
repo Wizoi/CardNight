@@ -76,7 +76,7 @@ This is adaptive most of the time, but can tip into overcorrection: revising a w
 
 ## Approach by game family
 
-**Guts (Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two):**
+**Guts (Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two):**
 
 In a structure where the only decision is stay-or-fold and the pot escalates round over round, the Diplomat's edge is reading who's committed versus who's posturing before the reveal.
 

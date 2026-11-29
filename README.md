@@ -8,7 +8,7 @@ A dealer's-choice poker night companion: pick a game, filter by player count and
 
 17 dealer's-choice variants, grouped into five categories. Full rules, house-specific tweaks, and research notes for each live in [`games.md`](games.md).
 
-- **Guts** — ante-only, pot-escalates-till-someone-wins games: Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts *(New)*
+- **Guts** — ante-only, pot-escalates-till-someone-wins games: Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts *(New)*
 - **Stud-based** — Follow the Queen, Free Enterprise, Mexican Sweat
 - **Texas Hold'em variant** — Omaha / Seattle / Boise / Jersey Hold'em *(New)*
 - **Baseball** — wildcard-buying stud variants: Daytime Baseball, Midnight Baseball, Rainy Day Baseball

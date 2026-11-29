@@ -32,7 +32,7 @@ const GutsAIProfiles = (function () {
   // round 1.
   //
   // Deliberately CAPPED at +2: this is additive on top of
-  // gameConfig.categoryShift (Deep or Double Screw's own escalating-cycle
+  // gameConfig.categoryShift (Deeper Double Screw's own escalating-cycle
   // convergence already depends on that shift being right, and 3-5-7
   // Guts's shift=6 was only just empirically re-tuned for its own
   // wildness) -- an uncapped pot-risk term would create a genuine new

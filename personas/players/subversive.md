@@ -47,7 +47,7 @@ This is not chaos for chaos's sake — that's The Live Wire, whose aggression is
 
 ## Approach by game family
 
-**Guts games (Deep or Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two).**
+**Guts games (Deeper Double Screw, 3 Buy 5 / 5 Buy 5, 3-5-7 Guts, Four-Two-Two).**
 Guts already asks every player to re-decide in-or-out each round, which gives the Subversive cheap cover — a deviation here blends into the format's normal noise more than it would in a single showdown hand. It stays in on hands a disciplined player would fold specifically to defy the "obvious fold" read, and folds hands it would normally defend, working to keep its in/out pattern from correlating with hand strength at all across a session. As the pot escalates hand over hand, it's drawn toward staying in once the pot has grown large enough that everyone assumes only genuinely strong hands would gut it out — that assumption is exactly the bait.
 
 **Wildcard-buy decisions (Midnight Baseball's 3s/9s, Free Enterprise's wipes, Four-Two-Two's 4-buys-a-card).**

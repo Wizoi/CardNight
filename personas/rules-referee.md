@@ -119,7 +119,7 @@ Invoke the Rules Referee when:
   rule field, interesting-but-unadopted enough for a Variants: bullet, or
   still genuinely an Open Question.
 - Sanity-checking deck-math and player-count edge cases (the 52-card-deck
-  constraint already governing Deep or Double Screw, Free Enterprise,
+  constraint already governing Deeper Double Screw, Free Enterprise,
   Mexican Sweat, 3-5-7 Guts, Seven and What Makes It, The Good the Bad and
   the Ugly, and Anaconda's 5–7-player ceiling) whenever a deal shape changes.
 - Evaluating a brand-new candidate game, before it's added to `games.md` at
@@ -151,13 +151,13 @@ like:
   the Queen of Spades) rains out the hand; after the first rain-out, a
   second needs *both* red queens together.
 - **Table size and deck math**: the group plays 5–8 players with no hard cap,
-  so several games (Deep or Double Screw, Free Enterprise, Mexican Sweat,
+  so several games (Deeper Double Screw, Free Enterprise, Mexican Sweat,
   3-5-7 Guts, Seven and What Makes It, The Good the Bad and the Ugly) scale
   their deal size down at a full table to stay within one 52-card deck —
   except Anaconda, whose full 7-card deal happens all at once before any
   discarding (7 × 8 = 56, over a deck), making it a 5–7-player game in
   practice regardless of the general rule.
-- **Guts economics**: Guts games (3 Buy 5 / 5 Buy 5, Deep or Double Screw,
+- **Guts economics**: Guts games (3 Buy 5 / 5 Buy 5, Deeper Double Screw,
   3-5-7 Guts, Four-Two-Two) are ante-only with no raise/max-bet structure —
   the pot escalates because *losers* must match the lost pot to play again,
   not because anyone raises. Structurally distinct from the doc's standard

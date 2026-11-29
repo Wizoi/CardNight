@@ -10,7 +10,7 @@
 // going. The cycle only truly ends when exactly one player is "in" and
 // wins uncontested (games.md: "Ends only when one player bets and wins
 // outright") — a 2+-way showdown always just continues the cycle, however
-// it comes out. Deep or Double Screw, 3 Buy 5 / 5 Buy 5, Four-Two-Two, and
+// it comes out. Deeper Double Screw, 3 Buy 5 / 5 Buy 5, Four-Two-Two, and
 // 3-5-7 Guts are all just a `gameConfig` on top of this one engine. (3-5-7
 // Guts used to be a bespoke fixed-3-round engine of its own -- rebuilt onto
 // this shared one 2026-08-30 after the user flagged the original
@@ -23,11 +23,11 @@
 //     id, name,
 //     dealSize(playerCount) -> number,
 //     wildRanks: string[],                 // fixed wild ranks, e.g. Four-Two-Two's ["2"]
-//     lowestCardWild?: boolean,            // Deep or Double Screw: each player's OWN lowest-ranked card(s) are wild
-//     flipWildcardCount?: number,          // Deep or Double Screw's optional additional flip-up wildcard(s), on top of lowestCardWild
+//     lowestCardWild?: boolean,            // Deeper Double Screw: each player's OWN lowest-ranked card(s) are wild
+//     flipWildcardCount?: number,          // Deeper Double Screw's optional additional flip-up wildcard(s), on top of lowestCardWild
 //     bonusCards?: number,                 // Four-Two-Two: cards dealt to stayers only, after the decision
 //     exchangePriceDollars?: number,       // 3 Buy 5 / 5 Buy 5: optional one-card exchange, price per card
-//     passing?: (playerCount) -> {left, right} | null,  // Deep or Double Screw's neighbor-passing step
+//     passing?: (playerCount) -> {left, right} | null,  // Deeper Double Screw's neighbor-passing step
 //     loserPolicy: 'allNonWinners' | 'lowestOnly',
 //     anteDollars?: number,                // overrides settings.anteDollars if the game's ante differs from the standard default
 //   }
@@ -105,7 +105,7 @@ const GutsRules = (function () {
       }
     }
 
-    // Deep or Double Screw's optional dealer's-choice dummy hand: another
+    // Deeper Double Screw's optional dealer's-choice dummy hand: another
     // full hand's worth of cards, dealt face down, belonging to nobody --
     // games.md: "any player who loses (including losing against a dummy
     // hand) must match the lost pot." Only actually dealt when it fits
@@ -160,7 +160,7 @@ const GutsRules = (function () {
     return state;
   }
 
-  // Deep or Double Screw's neighbor-passing (rebuilt 2026-08-25 to be a real
+  // Deeper Double Screw's neighbor-passing (rebuilt 2026-08-25 to be a real
   // player choice, not an automated heuristic): each player privately picks
   // which of their own cards go left/right (`submitPassSelection`); once
   // everyone's in, `resolvePassingFromSelections` redistributes all of them

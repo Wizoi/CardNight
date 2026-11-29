@@ -1,11 +1,11 @@
 "use strict";
 
 // Config objects turning the shared GutsRules engine into specific games
-// (games.md's Deep or Double Screw, 3 Buy 5 / 5 Buy 5, Four-Two-Two, and
+// (games.md's Deeper Double Screw, 3 Buy 5 / 5 Buy 5, Four-Two-Two, and
 // 3-5-7 Guts entries).
-const DEEP_OR_DOUBLE_SCREW_CONFIG = {
-  id: "deepOrDoubleScrew",
-  name: "Deep or Double Screw",
+const DEEPER_DOUBLE_SCREW_CONFIG = {
+  id: "deeperDoubleScrew",
+  name: "Deeper Double Screw",
   // 7-card version at typical table sizes, 6-card at a full 8-player table
   // so the deal (plus a dummy hand elsewhere in the real rules — not
   // implemented here, see below) stays within one deck.
@@ -96,7 +96,7 @@ const THREE_BUY_FIVE_CONFIG = {
   // this same shift rather than a separately-tuned value -- a smaller hand
   // with 5s (and optionally 2s) wild still collides into a pair often
   // enough that the same one-category bump is a reasonable starting point;
-  // not empirically re-swept the way Deep or Double Screw's shift was.
+  // not empirically re-swept the way Deeper Double Screw's shift was.
   categoryShift: 1,
 };
 
@@ -125,7 +125,7 @@ const FOUR_TWO_TWO_CONFIG = {
 // "3s wild round 1, 5s wild round 2, 7s wild round 3" structure as
 // genuinely confusing in play -- a player who folds while 3s are wild has
 // no bearing on a later round where the wild rank has already moved on to
-// 7s. The house rule is structurally a sibling of Deep or Double Screw
+// 7s. The house rule is structurally a sibling of Deeper Double Screw
 // (same shared engine below, same one-deal-then-pass-then-escalating-cycle
 // shape) rather than its own bespoke fixed-3-round hand: 3s, 5s, AND 7s are
 // all wild together, for the whole hand, known from the very first look at
@@ -138,22 +138,22 @@ const FOUR_TWO_TWO_CONFIG = {
 const THREE_FIVE_SEVEN_GUTS_CONFIG = {
   id: "threeFiveSeven",
   name: "3-5-7 Guts",
-  // Same deck-size scaling as Deep or Double Screw -- 7 cards a hand,
+  // Same deck-size scaling as Deeper Double Screw -- 7 cards a hand,
   // trimmed to 6 at a full 8-player table.
   dealSize(playerCount) {
     return playerCount >= 8 ? 6 : 7;
   },
   wildRanks: ["3", "5", "7"],
   flipWildcardCount: 0, // optional dealer's-choice extra flip-up(s) on top -- see game-registry.js's variantOptions
-  // Same passing shape as Deep or Double Screw, tied to the same deal size.
+  // Same passing shape as Deeper Double Screw, tied to the same deal size.
   passing(playerCount) {
     return playerCount >= 8 ? { left: 1, right: 1 } : { left: 2, right: 1 };
   },
   loserPolicy: "allNonWinners",
   // THREE simultaneously-wild ranks (12 of 52 cards) makes this hand shape
-  // dramatically stronger than Deep or Double Screw's guaranteed-single-
+  // dramatically stronger than Deeper Double Screw's guaranteed-single-
   // wild-card: a random 7-card sample evaluates to Four of a Kind or
-  // better roughly half the time. Deep or Double Screw's own shift=4 was
+  // better roughly half the time. Deeper Double Screw's own shift=4 was
   // empirically re-swept for this config specifically (same "does the
   // cycle actually reach a solo winner in a believable number of rounds"
   // methodology) and turned out too low here -- it failed to resolve

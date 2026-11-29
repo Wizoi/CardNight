@@ -700,7 +700,7 @@ const AIProfiles = (function () {
   // sizing, occasional bluffing, opponent-count-aware thresholds, and a
   // pot-odds nudge -- see CLAUDE.md for the full research writeup.
   //
-  // Deliberately does NOT touch the guts family (Deep or Double Screw, 3
+  // Deliberately does NOT touch the guts family (Deeper Double Screw, 3
   // Buy 5, Four-Two-Two, 3-5-7 Guts) -- games.md states it as ante-only,
   // no raise/max-bet structure exists there at all, so none of this
   // applies.

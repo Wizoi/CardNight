@@ -77,7 +77,7 @@ function run() {
     { id: "p1", name: "Marisol", isHuman: false, wallet: { chips: 10000 } },
   ];
   const settings = { anteDollars: 0.5 };
-  const cfg = { id: "deepOrDoubleScrew", dealSize: () => 7, lowestCardWild: true, flipWildcardCount: 0, loserPolicy: "allNonWinners", categoryShift: 4 };
+  const cfg = { id: "deeperDoubleScrew", dealSize: () => 7, lowestCardWild: true, flipWildcardCount: 0, loserPolicy: "allNonWinners", categoryShift: 4 };
   const state = GutsRules.createRoundState(players, settings, cfg, 0);
   players[0].hand = [
     { rank: "A", suit: "S" }, { rank: "A", suit: "H" }, { rank: "A", suit: "D" },

@@ -24,7 +24,7 @@
 // not live.
 //
 // Bounded by a round cap well above every historical max this project has
-// observed for these games (deepOrDoubleScrew up to 27, threeBuyFive up to
+// observed for these games (deeperDoubleScrew up to 27, threeBuyFive up to
 // 24) -- a properly-tuned cycle (which, after the fixes below, both
 // families now are) resolves in a handful of rounds, so this still runs
 // in well under a second.
@@ -48,9 +48,9 @@ function run() {
     ],
     ["Deck", "HandEvaluator", "ChipEconomy", "BettingEngine", "GutsRules", "AIProfiles", "GutsAIProfiles"]
   );
-  const { DEEP_OR_DOUBLE_SCREW_CONFIG, THREE_BUY_FIVE_CONFIG, FOUR_TWO_TWO_CONFIG, THREE_FIVE_SEVEN_GUTS_CONFIG } = load(
+  const { DEEPER_DOUBLE_SCREW_CONFIG, THREE_BUY_FIVE_CONFIG, FOUR_TWO_TWO_CONFIG, THREE_FIVE_SEVEN_GUTS_CONFIG } = load(
     ["deck.js", "hand-evaluator.js", "chip-economy.js", "betting-engine.js", "game-configs-guts.js"],
-    ["DEEP_OR_DOUBLE_SCREW_CONFIG", "THREE_BUY_FIVE_CONFIG", "FOUR_TWO_TWO_CONFIG", "THREE_FIVE_SEVEN_GUTS_CONFIG"]
+    ["DEEPER_DOUBLE_SCREW_CONFIG", "THREE_BUY_FIVE_CONFIG", "FOUR_TWO_TWO_CONFIG", "THREE_FIVE_SEVEN_GUTS_CONFIG"]
   );
   const { WildInYourHandRules, WildInYourHandAIProfiles } = load(
     ["deck.js", "hand-evaluator.js", "chip-economy.js", "betting-engine.js", "ai-profiles.js", "rules-wild-in-your-hand.js", "ai-wild-in-your-hand-profiles.js"],
@@ -70,7 +70,7 @@ function run() {
   // rounds is usually still on its way to resolving fine, just not yet --
   // a tight bail-cap just turned real, if occasionally slow, convergences
   // into false failures. A big flat wallet and a round cap well above
-  // every historical max this project has ever observed (deepOrDoubleScrew
+  // every historical max this project has ever observed (deeperDoubleScrew
   // up to 27, threeBuyFive up to 24, matching the original 2026-08-26/
   // 2026-11-23 tuning sweeps) is the same shape the very first version of
   // this sweep used, and it resolves every combo in well under a second.
@@ -158,7 +158,7 @@ function run() {
 
   const TRIALS = 6;
   // Deliberately modest, not matching the historical max round counts
-  // this project's own tuning sweeps have observed (deepOrDoubleScrew up
+  // this project's own tuning sweeps have observed (deeperDoubleScrew up
   // to 27, threeBuyFive up to 24) -- a stalled/slow-but-still-converging
   // trial's own pot compounds every round it runs, which makes
   // collectLoserMatches's AI wallet-rebuy top-up loop cost compound right
@@ -179,7 +179,7 @@ function run() {
     check(`${label}: cycle reaches a solo winner in at least ${Math.round(MIN_RESOLVED_FRACTION * 100)}% of trials (got ${TRIALS - unresolved}/${TRIALS})`, resolvedFraction >= MIN_RESOLVED_FRACTION);
   }
 
-  for (const config of [DEEP_OR_DOUBLE_SCREW_CONFIG, THREE_BUY_FIVE_CONFIG, FOUR_TWO_TWO_CONFIG, THREE_FIVE_SEVEN_GUTS_CONFIG]) {
+  for (const config of [DEEPER_DOUBLE_SCREW_CONFIG, THREE_BUY_FIVE_CONFIG, FOUR_TWO_TWO_CONFIG, THREE_FIVE_SEVEN_GUTS_CONFIG]) {
     for (let n = 5; n <= 8; n++) {
       assertConverges(`${config.id} @ ${n} players`, () => runGutsCycle(config, n, MAX_ROUNDS));
     }
