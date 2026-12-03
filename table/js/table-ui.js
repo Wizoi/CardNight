@@ -275,6 +275,70 @@
     modal.hidden = false;
   }
 
+  // Android hardware back button. Capacitor's default (no listener) is to
+  // navigate WebView history if any exists, otherwise exit the Activity --
+  // but this app never pushes browser history at all (every screen switch
+  // is in-memory JS, see showView()), so the default behavior exits the
+  // whole app from literally any screen, not just the top-level one, the
+  // moment the user presses back. Reported by a tester as "back exits
+  // immediately from the main screen" -- confirmed via code to be worse
+  // than that: it exits from a live hand, a modal, anywhere.
+  //
+  // Real in-app navigation instead: close whatever's open (a modal, the
+  // "..." menu) first; otherwise step back one screen, reusing the same
+  // return targets the UI's own buttons already use (historyReturnView,
+  // and "does a game exist" for picker/cutfordeal); otherwise, from a live
+  // table, reuse the existing "Return to Main Screen or Exit?" confirm
+  // dialog rather than silently discarding the sitting; only at the true
+  // top level (setup, nothing open, nothing to go back to) does a single
+  // back press actually exit, matching normal Android root-screen behavior.
+  function handleHardwareBack() {
+    if (el.rosterModal && !el.rosterModal.hidden) {
+      closeRosterModal();
+      return;
+    }
+    const exitModal = document.getElementById("exit-prompt-modal");
+    if (exitModal && !exitModal.hidden) {
+      closeExitPromptModal();
+      return;
+    }
+    const tutorialModal = document.getElementById("tutorial-modal");
+    if (tutorialModal && !tutorialModal.hidden) {
+      Tutorial.close();
+      return;
+    }
+    if (el.moreMenu && !el.moreMenu.hidden) {
+      el.moreMenu.hidden = true;
+      el.moreMenuBtn.setAttribute("aria-expanded", "false");
+      return;
+    }
+    if (currentView === "history") {
+      showView(historyReturnView);
+      return;
+    }
+    if (currentView === "picker" || currentView === "cutfordeal") {
+      const vs = typeof TableNight !== "undefined" ? TableNight.getViewState() : null;
+      showView(vs && vs.activeGameId ? "table" : "setup");
+      return;
+    }
+    if (currentView === "table") {
+      promptExitToMainScreen();
+      return;
+    }
+    // currentView === "setup", the true top level -- nothing open, nothing
+    // to step back to. A single back press here exits, matching normal
+    // Android root-screen behavior.
+    const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (AppPlugin) AppPlugin.exitApp();
+  }
+
+  function wireHardwareBackButton() {
+    const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+    if (!isNative || !AppPlugin) return; // web deployment (GitHub Pages) -- no native back button to wire
+    AppPlugin.addListener("backButton", handleHardwareBack);
+  }
+
   function playStyleBadge(archetypeId) {
     const profileName = TablePeople.profileFor(archetypeId);
     const temperamentClass = TablePeople.temperamentClassFor(archetypeId);
@@ -1560,6 +1624,8 @@
         el.moreMenuBtn.setAttribute("aria-expanded", "false");
       }
     });
+
+    wireHardwareBackButton();
 
     // Delegated on the container (not the button itself, which gets
     // replaced every render by maybeSwapForNextDealerPick) so this keeps
