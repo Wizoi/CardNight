@@ -139,6 +139,8 @@
     el.setupHistoryBtn = document.getElementById("setup-history-btn");
     el.setupTutorialBtn = document.getElementById("setup-tutorial-btn");
     el.tutorialMenuBtn = document.getElementById("tutorial-menu-btn");
+    el.setupShareBtn = document.getElementById("setup-share-btn");
+    el.shareAppBtn = document.getElementById("share-app-btn");
 
     el.cutForDealDraws = document.getElementById("cutfordeal-draws");
     el.cutForDealWinner = document.getElementById("cutfordeal-winner");
@@ -330,6 +332,52 @@
     // Android root-screen behavior.
     const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
     if (AppPlugin) AppPlugin.exitApp();
+  }
+
+  // Tester-feedback request: a "Share App" option so a player who enjoys a
+  // sitting can recommend it to friends without leaving the app to copy a
+  // Play Store link by hand. Three tiers, picking whichever's actually
+  // available: the native share sheet (Capacitor's Share plugin, Android/
+  // iOS builds), the Web Share API (navigator.share -- mobile browsers on
+  // the GitHub Pages deployment), or copy-to-clipboard as a last resort
+  // (desktop browsers, where neither share surface exists) -- the button
+  // itself briefly confirms the copy rather than silently doing nothing.
+  const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.luckofthedeal.app";
+  const SHARE_TEXT = "I'm playing Luck of the Deal — 27 house poker games against AI opponents. Check it out!";
+
+  async function shareApp(triggerBtn) {
+    const shareData = { title: "Luck of the Deal: Poker Night", text: SHARE_TEXT, url: PLAY_STORE_URL };
+    const SharePlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+    const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+    try {
+      if (isNative && SharePlugin) {
+        await SharePlugin.share({
+          title: shareData.title,
+          text: shareData.text,
+          url: shareData.url,
+          dialogTitle: "Share Luck of the Deal",
+        });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (e) {
+      // A user-cancelled share sheet rejects the promise -- not an error
+      // worth falling through to the clipboard fallback for.
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+      if (triggerBtn) {
+        const original = triggerBtn.textContent;
+        triggerBtn.textContent = "✅ Link copied!";
+        setTimeout(() => {
+          triggerBtn.textContent = original;
+        }, 2000);
+      }
+    }
   }
 
   function wireHardwareBackButton() {
@@ -1660,6 +1708,8 @@
 
     el.setupTutorialBtn.addEventListener("click", () => Tutorial.open());
     el.tutorialMenuBtn.addEventListener("click", () => Tutorial.open());
+    el.setupShareBtn.addEventListener("click", () => shareApp(el.setupShareBtn));
+    el.shareAppBtn.addEventListener("click", () => shareApp(el.shareAppBtn));
 
     el.rebuyBtn.addEventListener("click", () => {
       const amount = ChipEconomy.BUY_IN_INCREMENT_DOLLARS;
