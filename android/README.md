@@ -164,6 +164,21 @@ the same day, to honestly reflect "still in internal testing," not a
 finished `1.0`. `versionCode` still has to strictly increase on every
 upload regardless of what `versionName` says.
 
+**versionCode 5 (2026-12-03)**: first real app-code release after the initial
+internal-testing setup -- ships the Android hardware back-button fix (see
+CLAUDE.md's "Fix Android hardware back button exiting the app from any
+screen"). `./gradlew.bat publishReleaseListing` (just the store text/images,
+no new binary) hit a real, reproducible blocker the same day: a 403 on the
+commit step, `"This app has no short description (promotional text) for
+language en-US"`, even though `shortDescription.txt` was correct on disk --
+looked like the same class of issue as the original "language needs a
+one-time manual Console save" blocker above, but for a field that had
+already published successfully before. Needs a manual Play Console check
+(re-save the Main store listing page, or the short description field
+specifically) before `publishReleaseListing` will work again -- not yet
+resolved as of this entry. `publishReleaseBundle` (a separate task/edit) was
+unaffected by this and succeeded cleanly the same day.
+
 **Still manual, not automatable through this plugin**: adding testers to
 any track. That's a Play Console UI action (Testing -> [track] -> Testers
 tab -> create an email list -> add tester emails -> share the generated
