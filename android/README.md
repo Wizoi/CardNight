@@ -179,6 +179,15 @@ specifically) before `publishReleaseListing` will work again -- not yet
 resolved as of this entry. `publishReleaseBundle` (a separate task/edit) was
 unaffected by this and succeeded cleanly the same day.
 
+**versionCode 6 (2026-12-04)**: ships the Share App feature (native share
+sheet via `@capacitor/share`, see CLAUDE.md's "Add a Share App option, per
+tester feedback"). The versionCode 5 `publishReleaseListing` blocker above
+was resolved by the user manually re-saving the Main store listing page
+through the Play Console UI -- the listing content (title/descriptions/
+screenshots) was then published that way directly, not re-verified yet
+through the automated `publishReleaseListing` path. `publishReleaseBundle`
+for this versionCode succeeded cleanly.
+
 **Still manual, not automatable through this plugin**: adding testers to
 any track. That's a Play Console UI action (Testing -> [track] -> Testers
 tab -> create an email list -> add tester emails -> share the generated
