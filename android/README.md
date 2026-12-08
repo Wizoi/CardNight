@@ -188,6 +188,11 @@ screenshots) was then published that way directly, not re-verified yet
 through the automated `publishReleaseListing` path. `publishReleaseBundle`
 for this versionCode succeeded cleanly.
 
+**versionCode 7 (2026-12-08)**: ships the Pair of Jacks, Trips to Win
+"stuck on Deal next hand" fix (see CLAUDE.md's "Real bug from live play
+(2026-12-08)" -- a `const`/`let` bug in `session-draw-poker.js`).
+`publishReleaseBundle` succeeded cleanly.
+
 **Still manual, not automatable through this plugin**: adding testers to
 any track. That's a Play Console UI action (Testing -> [track] -> Testers
 tab -> create an email list -> add tester emails -> share the generated
