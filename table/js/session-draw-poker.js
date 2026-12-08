@@ -18,7 +18,7 @@ const SessionDrawPoker = (function () {
     const opponentStats = config.opponentStats || null;
     const recentResults = config.recentResults || null;
 
-    const dealerIndex = config.dealerIndex || 0;
+    let dealerIndex = config.dealerIndex || 0;
     let handNumber = config.handNumber || 0;
     let carriedPotChips = config.carriedPotChips || 0;
     const jokerCount = (config.variantChoices && config.variantChoices.jokerCount) || 0;
@@ -36,6 +36,7 @@ const SessionDrawPoker = (function () {
     if (config.resumeFrom) {
       state = config.resumeFrom.state;
       pending = config.resumeFrom.pending;
+      dealerIndex = config.resumeFrom.extra.dealerIndex;
       handNumber = config.resumeFrom.extra.handNumber;
       carriedPotChips = config.resumeFrom.extra.carriedPotChips;
       lastQuip = config.resumeFrom.extra.lastQuip;
@@ -48,7 +49,7 @@ const SessionDrawPoker = (function () {
     }
 
     function snapshot() {
-      return { state, pending, extra: { handNumber, carriedPotChips, lastQuip, quipSeq } };
+      return { state, pending, extra: { dealerIndex, handNumber, carriedPotChips, lastQuip, quipSeq } };
     }
 
     // Selection logic lives in table-quips.js (2026-11-23, shared across
