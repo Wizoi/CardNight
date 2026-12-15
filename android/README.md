@@ -193,6 +193,18 @@ for this versionCode succeeded cleanly.
 (2026-12-08)" -- a `const`/`let` bug in `session-draw-poker.js`).
 `publishReleaseBundle` succeeded cleanly.
 
+**versionCode 8 / versionName 1.0 (2026-12-15)**: first production
+release, after Play granted production access on 2026-12-15. Same app code
+as versionCode 7; only the version label and the release notes changed
+(rewritten from the "early internal test build" text to public-release
+copy). Published as a production *draft* via a command-line track override,
+leaving `build.gradle`'s default `track` at `internal`:
+`.\gradlew.bat publishReleaseBundle --track production --release-status draft`,
+then reviewed and rolled out from the Play Console. Country targeting on
+production and both closed tracks excludes Algeria, Iran, Libya, Qatar,
+South Korea, Yemen and "Rest of World" (covers Syria), per Play's
+2026-11-25 simulated-gambling market restriction.
+
 **Still manual, not automatable through this plugin**: adding testers to
 any track. That's a Play Console UI action (Testing -> [track] -> Testers
 tab -> create an email list -> add tester emails -> share the generated

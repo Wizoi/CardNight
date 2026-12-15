@@ -1,1 +1,8 @@
-Early internal test build. Thanks for trying it out — this is still active testing, not a finished release.
+First public release of Luck of the Deal: Poker Night!
+
+• 27 dealer's-choice poker games, from Texas Hold'em and Omaha to Guts, Baseball and Follow the Queen
+• Play against 30 AI characters, each with their own style and table talk
+• Free play chips only, no real-money wagering
+• Track your nights and see how you stack up against the regulars
+
+Thanks to everyone who tested — your feedback shaped this release.
