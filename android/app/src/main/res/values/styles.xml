@@ -13,6 +13,10 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Shows behind the status/gesture bars when an older WebView is
+             padded natively instead of drawing under them; matches the
+             table's dark room background (every in-app theme is dark). -->
+        <item name="android:windowBackground">@color/roomBackground</item>
     </style>
 
 

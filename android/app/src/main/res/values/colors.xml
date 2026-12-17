@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- table/style.css's default bg-room-outer variable -->
+    <color name="roomBackground">#120c09</color>
+</resources>
