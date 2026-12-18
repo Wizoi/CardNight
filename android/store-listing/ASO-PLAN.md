@@ -8,7 +8,7 @@ screenshots below have already been applied to the live listing source files; se
 actually changed" at the bottom.
 
 **Where the real listing lives**: `android/app/src/main/play/listings/en-US/` (`title.txt`,
-`shortDescription.txt`, `fullDescription.txt`, `graphics/`). This is what gradle-play-publisher
+`short-description.txt`, `full-description.txt`, `graphics/`). This is what gradle-play-publisher
 syncs to the Play Console on a real publish. `android/store-listing/play-console-content.md` is
 a separate draft/planning doc, not the live content — cross-referenced below but not itself
 load-bearing for the actual store listing.
@@ -148,10 +148,10 @@ currently surfaces rather than assuming the table above matches exactly.
 ## What was actually changed by this pass
 
 - `android/app/src/main/play/listings/en-US/title.txt` — new title.
-- `android/app/src/main/play/listings/en-US/shortDescription.txt` — new short description.
-- `android/app/src/main/play/listings/en-US/fullDescription.txt` — rewritten, plus the stale
+- `android/app/src/main/play/listings/en-US/short-description.txt` — new short description.
+- `android/app/src/main/play/listings/en-US/full-description.txt` — rewritten, plus the stale
   game-name fix.
-- `android/app/src/main/play/listings/en-US/graphics/phoneScreenshots/1.png`–`5.png` — new
+- `android/app/src/main/play/listings/en-US/graphics/phone-screenshots/1.png`–`5.png` — new
   captioned screenshots, replacing the old `1.jpg`/`2.jpg`.
 - Feature graphic and icon: reviewed, no changes made (already solid).
 

@@ -214,9 +214,11 @@ not scripted.
 ## Store listing content, pushed automatically (2026-11-24)
 
 `android/app/src/main/play/` follows Gradle Play Publisher's own directory
-convention (`listings/en-US/title.txt`/`shortDescription.txt`/
-`fullDescription.txt`, `graphics/icon`/`featureGraphic`/`phoneScreenshots`,
-`release-notes/en-US/default.txt`, `contact-email.txt`). `./gradlew.bat
+convention (`default-language.txt`, `contact-email.txt`,
+`listings/en-US/title.txt`/`short-description.txt`/`full-description.txt`,
+`graphics/icon`/`feature-graphic`/`phone-screenshots`,
+`release-notes/en-US/default.txt`). **The names are kebab-case and GPP
+silently ignores anything else** -- see "Listing filenames" below. `./gradlew.bat
 publishReleaseListing` pushes all of it via the same service-account
 credentials, gated the same way as the bundle publish (only applies if
 `play-service-account.json` exists).
@@ -235,6 +237,40 @@ push succeeded immediately. The two phone screenshots
 app at a phone viewport (the setup/roster screen, a Midnight Baseball hand
 in progress) -- not placeholders; Play's screenshot requirement (min 2)
 was satisfied honestly rather than with filler images.
+
+## Listing filenames: the real cause of the recurring 403s (2026-12-18)
+
+Every `publishReleaseListing` 403 above ("default language ... not
+currently supported", "no short description for en-US") had one real
+cause, not a Play API limitation: the files were misnamed. Until
+2026-12-18 they were `shortDescription.txt`, `fullDescription.txt`,
+`graphics/featureGraphic/` and `graphics/phoneScreenshots/`, and there was
+no `default-language.txt`. GPP silently skips names it doesn't recognize,
+so only `title.txt` was ever sent. The app-details update then went out
+with no default language (403 #1). Once that was fixed, the listing went
+out with no short description (403 #2). Each manual "re-save in the
+Console" only papered over this until the next automated push. None of
+the store screenshots had ever been uploaded by GPP either: as of
+2026-12-18 the live listing still had the 2 original JPGs from the first
+manual setup, not the 5 captioned ones from the ASO pass.
+
+Fixed by adding `default-language.txt` (`en-US`) and renaming to the
+kebab-case names. The push then succeeded end to end. To check what's
+actually live, run `.\gradlew.bat :app:bootstrapListing --rerun`, which
+downloads the live listing into this folder using GPP's own names, then
+diff it and restore the folder (`git restore` + delete the extra
+downloaded files). That check confirmed the 5 screenshots are now live and
+byte-identical to the repo.
+
+## Content rating (IARC), 2026-12-18
+
+The IARC questionnaire submitted on 2026-12-18 produced live ratings.
+- **Global Rating ID:** `d53c604b-ff9a-80a0-8720-3fdd330d8245`
+- **Company:** Kevin Idzi. **Storefront:** Google Play.
+- The per-region ratings appear in Play Console (Policy -> App content -> Content rating), not in the notice email.
+- Any other IARC-licensed storefront (list at globalratings.com/storefronts) accepts this ID in place of a new questionnaire. Apple's App Store isn't one of them; iOS uses its own age-rating questionnaire in App Store Connect.
+- **South Korea:** GRAC refused classification through IARC (simulated gambling). Releasing there would need a separate GRAC application. This matches the existing country exclusion (see "versionCode 8" above). Re-checked through the API on 2026-12-18 (`countryAvailability` per track): production, beta, alpha and External Testing each list 171 countries, none of them KR, DZ, IR, LY, QA, YE or SY. The internal track has no country targeting (testers only). Nothing to do.
+- **When to redo it:** submit a new questionnaire only if a future update changes an answer, e.g. real-money purchases or chat between real players. Ordinary updates keep this rating.
 
 ## Closed testing (2026-11-24)
 
