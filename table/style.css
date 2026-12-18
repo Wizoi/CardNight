@@ -4875,6 +4875,18 @@ html[data-layout-mode="landscape"] #action-panel {
   .prop-target-gauges {
     grid-template-columns: 1fr;
   }
+  /* The hand panel is sticky at the bottom of a phone screen, and with the
+     seats stacked first the board landed right behind it -- the flop stayed
+     hidden until you scrolled. Put the board first, under the game bar, so the
+     shared cards are always in view; the seats scroll beneath it. */
+  .table-felt-surface {
+    display: flex;
+    flex-direction: column;
+  }
+  #board-hand {
+    order: -1;
+    margin-bottom: 0.65rem;
+  }
 }
 
 /* Manual Preview Override: Phone Portrait */
@@ -4909,6 +4921,14 @@ html[data-layout-mode="portrait"] #human-hand .card {
 html[data-layout-mode="portrait"] .board-333-results,
 html[data-layout-mode="portrait"] .prop-target-gauges {
   grid-template-columns: 1fr;
+}
+html[data-layout-mode="portrait"] .table-felt-surface {
+  display: flex;
+  flex-direction: column;
+}
+html[data-layout-mode="portrait"] #board-hand {
+  order: -1;
+  margin-bottom: 0.65rem;
 }
 
 /* ============================================================================
