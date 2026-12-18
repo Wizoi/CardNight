@@ -1290,6 +1290,7 @@ const TableFX = (function () {
   }
 
   // 27 Bespoke Illustrated SVG Game Emblems (Replaces plain text/emoji icons in Picker & Top Banner)
+  let emblemSeq = 0;
   function getGameEmblemSvg(gameId, size) {
     const px = size || 58;
     const defs = `
@@ -1562,7 +1563,7 @@ const TableFX = (function () {
         break;
     }
 
-    return `
+    const svg = `
       <svg class="game-emblem-svg" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true">
         ${defs}
         <circle cx="32" cy="32" r="30" fill="${bgFill}" stroke="url(#embGold)" stroke-width="2.5"/>
@@ -1570,6 +1571,15 @@ const TableFX = (function () {
         ${innerArt}
       </svg>
     `;
+    // Every emblem carries its own gradient <defs>. With shared ids, url(#embGold)
+    // resolves to the FIRST matching id in the document, and if that emblem sits in a
+    // hidden view the gradient paints nothing -- an emblem drawn only in gradients
+    // (Cincinnati) came out blank. Give each emblem's gradients unique ids.
+    emblemSeq += 1;
+    const suffix = "-e" + emblemSeq;
+    return svg
+      .replace(/id="(emb[A-Za-z]+)"/g, 'id="$1' + suffix + '"')
+      .replace(/url\(#(emb[A-Za-z]+)\)/g, "url(#$1" + suffix + ")");
   }
 
   // ---- 5B. Multi-Model Game Selector Architecture (4 Interactive Selection Models) ----
