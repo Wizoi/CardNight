@@ -141,6 +141,7 @@
     el.tutorialMenuBtn = document.getElementById("tutorial-menu-btn");
     el.setupShareBtn = document.getElementById("setup-share-btn");
     el.shareAppBtn = document.getElementById("share-app-btn");
+    el.feedbackBtn = document.getElementById("feedback-btn");
 
     el.cutForDealDraws = document.getElementById("cutfordeal-draws");
     el.cutForDealWinner = document.getElementById("cutfordeal-winner");
@@ -378,6 +379,43 @@
         }, 2000);
       }
     }
+  }
+
+  // Tester-feedback request: an in-app way to report bugs or suggest
+  // features. Opens an email draft to the same developer contact address the
+  // Play listing and privacy policy publish (android/app/src/main/play/
+  // contact-email.txt), pre-filled with the app version and device so a
+  // report is useful without a back-and-forth. A mailto: link works in all
+  // three places this app runs: Capacitor's WebView hands non-web URLs to an
+  // Android intent (the user's mail app), and browsers open their mail
+  // handler.
+  const FEEDBACK_EMAIL = "kidzi+luckofthedeal@idzifamily.com";
+
+  async function sendFeedback() {
+    const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+    let version = "web";
+    if (isNative && AppPlugin && AppPlugin.getInfo) {
+      try {
+        const info = await AppPlugin.getInfo();
+        version = `${info.version} (${info.build})`;
+      } catch (e) {
+        // Fall back to "web" -- the version line is a convenience, not required.
+      }
+    }
+    const platform = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
+    const subject = "Luck of the Deal feedback";
+    const body = [
+      "What happened, or what would you like to see?",
+      "",
+      "",
+      "",
+      "---",
+      `App version: ${version}`,
+      `Platform: ${platform}`,
+      `Device: ${navigator.userAgent}`,
+    ].join("\n");
+    window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function wireHardwareBackButton() {
@@ -1710,6 +1748,7 @@
     el.tutorialMenuBtn.addEventListener("click", () => Tutorial.open());
     el.setupShareBtn.addEventListener("click", () => shareApp(el.setupShareBtn));
     el.shareAppBtn.addEventListener("click", () => shareApp(el.shareAppBtn));
+    el.feedbackBtn.addEventListener("click", () => sendFeedback());
 
     el.rebuyBtn.addEventListener("click", () => {
       const amount = ChipEconomy.BUY_IN_INCREMENT_DOLLARS;
