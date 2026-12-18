@@ -1,8 +1,9 @@
-First public release of Luck of the Deal: Poker Night!
+What's new in 1.1:
 
-• 27 dealer's-choice poker games, from Texas Hold'em and Omaha to Guts, Baseball and Follow the Queen
-• Play against 30 AI characters, each with their own style and table talk
-• Free play chips only, no real-money wagering
-• Track your nights and see how you stack up against the regulars
-
-Thanks to everyone who tested — your feedback shaped this release.
+• 20 achievements to earn, from Royalty to Dead Man's Hand
+• Edge-to-edge display on newer Android phones
+• Send feedback straight from the menu
+• Optional exit confirmation so Back never ends a night by accident
+• Smarter Pair of Jacks opponents that chase flush and straight draws
+• On phones, the board now sits at the top so the flop is always in view
+• Fixes for missed taps, the on-screen keyboard and blank game icons
