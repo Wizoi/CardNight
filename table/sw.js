@@ -15,7 +15,7 @@
 // hand-maintained duplicate list here -- this project adds a new game (and
 // its own script tag) fairly often, and a parallel list here would
 // silently go stale the same way a manually-bumped cache version would.
-const CACHE_NAME = "luck-of-the-deal-v3-23";
+const CACHE_NAME = "luck-of-the-deal-v3-24";
 const CORE_URLS = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg", "../app/games-data.js"];
 
 async function discoverAssetUrls() {
@@ -34,7 +34,36 @@ async function discoverAssetUrls() {
     // If index.html itself can't be fetched (e.g. installing while
     // already offline), CORE_URLS is still a reasonable fallback set.
   }
+  for (const url of await discoverPortraitUrls([...urls])) urls.add(url);
   return [...urls];
+}
+
+// The 30 character photos (people-images/<id>.jfif) aren't referenced by
+// any tag in index.html -- avatar.js builds each path from a table
+// person's id at render time -- so the tag scan above never finds them.
+// Without this, an offline visit only had whichever photos the player
+// happened to see while online, and every other seat rendered a broken
+// image (caught 2026-12-18 by a real airplane-mode reload on an emulator).
+// Discovered from table-people-data.js's own ids rather than a duplicated
+// filename list, for the same reason the tag scan exists.
+async function discoverPortraitUrls(assetUrls) {
+  const dataUrl = assetUrls.find((url) => url.includes("table-people-data.js"));
+  if (!dataUrl) return [];
+  try {
+    return portraitUrlsFromSource(await (await fetch(dataUrl, { cache: "no-store" })).text());
+  } catch (err) {
+    return [];
+  }
+}
+
+// Pure, so table/tests/sw-precache.test.js can run it against the real
+// table-people-data.js and the real people-images/ folder.
+function portraitUrlsFromSource(source) {
+  const ids = new Set();
+  const re = /\bid:\s*"([a-z-]+--[a-z-]+)"/g;
+  let match;
+  while ((match = re.exec(source))) ids.add(match[1]);
+  return [...ids].map((id) => `people-images/${id}.jfif`);
 }
 
 function sleep(ms) {
