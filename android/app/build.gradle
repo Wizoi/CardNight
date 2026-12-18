@@ -40,8 +40,14 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8 code + resource shrinking, per Play Console's "Improve your
+            // app's memory and performance with R8 optimization." Capacitor
+            // and its plugins ship consumer ProGuard rules for everything
+            // they find by reflection; proguard-rules.pro adds the few extra
+            // keeps this app needs.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
             }
