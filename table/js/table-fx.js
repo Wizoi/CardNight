@@ -2601,7 +2601,10 @@ const TableFX = (function () {
 
   // Keyboard shortcuts during live table play (F = Fold, C = Call/Check, R = Raise/Buy, 1-7 = Flip card)
   document.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    // e.repeat: a held key must not keep firing -- after one Raise, an
+    // auto-repeated R would land on whatever "raise-class" button the panel
+    // re-renders next (e.g. 5.5-21's "Take a card").
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
     if (tag === "input" || tag === "select" || tag === "textarea") return;
     const tableView = document.getElementById("table-view");

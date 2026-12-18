@@ -1533,7 +1533,50 @@
     }
   }
 
+  // Tap-through guard (1.1, from a 5.5-21 report of a card being taken
+  // without asking for one). The action panel swaps its buttons in place
+  // -- e.g. Fold / Call / Raise becomes Take a card / Stand the instant a
+  // betting round closes -- so a fast second tap (or a held keyboard
+  // shortcut) meant for the old button lands on whatever new one now sits
+  // under it. Any click that arrives within a short window after the
+  // panel's set of buttons changes is swallowed; a deliberate tap always
+  // comes later than this. Capture phase, so it runs before every
+  // family's own action-panel click handler.
+  const ACTION_PANEL_SETTLE_MS = 350;
+  let actionPanelButtonsKey = "";
+  let actionPanelChangedAt = 0;
+  function actionPanelButtonSignature() {
+    return Array.from(el.actionPanel.querySelectorAll("button"))
+      // What each button DOES (id + data-* attribute names), not its
+      // text or disabled state -- a "Draw 2 cards" label updating as cards
+      // are picked shouldn't count as the panel changing under the finger.
+      .map((b) => b.id + ":" + b.getAttributeNames().filter((n) => n.startsWith("data-")).sort().join(","))
+      .join("|");
+  }
+  function wireActionPanelTapGuard() {
+    if (!el.actionPanel || typeof MutationObserver === "undefined") return;
+    new MutationObserver(() => {
+      const key = actionPanelButtonSignature();
+      if (key !== actionPanelButtonsKey) {
+        actionPanelButtonsKey = key;
+        actionPanelChangedAt = Date.now();
+      }
+    }).observe(el.actionPanel, { childList: true, subtree: true });
+    el.actionPanel.addEventListener(
+      "click",
+      (e) => {
+        if (!e.target.closest("button")) return;
+        if (Date.now() - actionPanelChangedAt < ACTION_PANEL_SETTLE_MS) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      },
+      true
+    );
+  }
+
   function wireEvents() {
+    wireActionPanelTapGuard();
     el.resumeBanner.hidden = !TableNight.hasSavedSnapshot();
     el.resumeNightBtn.addEventListener("click", () => {
       const saved = TableNight.loadSnapshot();
