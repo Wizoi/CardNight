@@ -16,6 +16,13 @@ public class MainActivity extends BridgeActivity {
         // the WebView natively on older WebViews, so nothing sits under the
         // status bar or gesture bar. Must run before super.onCreate, which
         // sets the content view.
+        //
+        // EdgeToEdge.enable() creates the window's decor view, which locks in
+        // whatever theme is current. That's still the splash launch theme
+        // here (BridgeActivity only switches to AppTheme.NoActionBar inside
+        // super.onCreate), and the splash theme has an action bar, so without
+        // this setTheme a teal "Luck..." title bar appeared over the page.
+        setTheme(R.style.AppTheme_NoActionBar);
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
     }
