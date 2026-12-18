@@ -36,6 +36,24 @@ const Tutorial = (function () {
         "When it's your turn to pick, tap a game card in the grid -- some games ask a follow-up question about house variants first. When it's an AI's turn, just wait for their pick; you'll see what they chose before the hand starts.",
     },
     {
+      icon: "🗂️",
+      title: "27 games, 7 families",
+      body:
+        "The games come in families that play alike: <strong>Baseball</strong> (3s and 9s wild, but you buy them), <strong>Stud</strong> (cards dealt up and down, a bet each street), <strong>Guts</strong> (everyone declares in or out at once, and losers match the pot), <strong>Hold'em</strong> (Omaha and friends, shared board), <strong>Community Stud</strong>, <strong>Target</strong> games scored by adding up cards (5.5-21, 7-27, 3-33), and a few one-of-a-kind <strong>Specials</strong>. New to a game? Try one from a family you already know.",
+    },
+    {
+      icon: "★",
+      title: "Wild cards and house variants",
+      body:
+        "A gold <strong>W</strong> on a card means it's wild right now, and the board says which rule made it wild. Some games let the dealer call a variant before the deal -- extra wildcards, Jokers, hi-lo splits. When you're the dealer you'll be asked; when an AI deals, its choices are shown before the hand starts, and you can see them again anytime by tapping the game's name.",
+    },
+    {
+      icon: "🎭",
+      title: "Who you're playing against",
+      body:
+        "Each of the 30 regulars has a personality that really changes how they play. The \"Plays:\" badge on their tile when you set up the table tells you how: a <strong>Nit</strong> only bets a strong hand, a <strong>Maniac</strong> raises on almost anything, and some tilt after a bad beat or ride a hot streak. Big bets from a tight player mean more than big bets from a loose one. They also talk -- watch for their quips above their seats.",
+    },
+    {
       icon: "✋",
       title: "Your turn at the table",
       body:
@@ -45,7 +63,7 @@ const Tutorial = (function () {
       icon: "⋯",
       title: "The rest of the controls",
       body:
-        "The pot is always shown at the top -- your own chip stack is on your seat tile, right at the table. Tap the ⓘ next to the game name for a plain-English explanation to read aloud. Tap ⋯ to change games, see the chip history &amp; regulars ledger, or cash out back to the main screen.",
+        "The pot is always shown at the top -- your own chip stack is on your seat tile, right at the table. Tap the game's name for a plain-English explanation to read aloud, plus a link to its full rules. Tap ⋯ to change games, see the chip history &amp; regulars ledger, set the AI speed, share the app, send feedback, or cash out back to the main screen.",
     },
     {
       icon: "👍",
