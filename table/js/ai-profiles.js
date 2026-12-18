@@ -191,6 +191,11 @@ const AIProfiles = (function () {
       raiseMinCategory: HandEvaluator.CATEGORY.HIGH_CARD,
       bluffFrequency: 0.25, // the loosest in the roster -- "raises on nothing" is close to literal
       bluffSizing: "big", // overbets everything, bluff or not -- no reason for a bluff to look any smaller
+      // Pair of Jacks, Trips to Win (1.1): chance to chase a 4-card INSIDE
+      // straight (a gutshot, 4 outs) over keeping a pair. Every non-loss-averse
+      // profile already chases a 4-flush or open-ended straight there (the
+      // better odds to reach Trips-or-better); this is the long-shot version.
+      drawChaseRate: 0.6,
       reRaiseChanceAdjustment: 0.3, // never backs down -- if anything, digs in harder
       opponentAdaptSensitivity: 0, // raises on nothing regardless of who's across the table -- doesn't adapt at all
       gutsMinCategoryToStay: HandEvaluator.CATEGORY.HIGH_CARD,
@@ -511,6 +516,7 @@ const AIProfiles = (function () {
       // with real unpredictability in BOTH directions.
       bluffFrequency: 0.2,
       patternBreakRate: 0.15,
+      drawChaseRate: 0.35, // Pair of Jacks: sometimes chases a gutshot straight instead of the "obvious" pair
       raiseMinCategory: HandEvaluator.CATEGORY.TRIPS, // only a genuine monster breaks the pattern
       reRaiseChanceAdjustment: 0, // contrarian, not predictably timid or predictably stubborn either way
       opponentAdaptSensitivity: 0.2, // some awareness, but plays unconventionally regardless of what it implies

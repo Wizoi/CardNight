@@ -75,8 +75,44 @@ const DrawPokerAIProfiles = (function () {
   // >= 2` bar decideBuy4 already uses for "treats even a cheap gamble as
   // not worth the risk"). `profile` is optional so a caller that hasn't
   // resolved one yet keeps the old (keep-both-pairs) behavior.
+  // Finds the best 4-card draw in a 5-card hand (no Jokers): a 4-flush,
+  // an open-ended straight draw (8 outs), or a gutshot (4 outs). Returns
+  // {kind, idx} with idx the 4 hand positions to keep, or null.
+  function findFourCardDraw(hand) {
+    const bySuit = {};
+    hand.forEach((c, i) => (bySuit[c.suit] = bySuit[c.suit] || []).push(i));
+    for (const suit of Object.keys(bySuit)) {
+      if (bySuit[suit].length === 4) return { kind: "flush", idx: bySuit[suit] };
+    }
+    // value -> one hand index; an Ace plays both high (14) and low (1).
+    const byValue = {};
+    hand.forEach((c, i) => {
+      const v = Deck.RANK_VALUES[c.rank];
+      if (byValue[v] == null) byValue[v] = i;
+      if (v === 14 && byValue[1] == null) byValue[1] = i;
+    });
+    const has = (v) => byValue[v] != null;
+    let gutshot = null;
+    for (let lo = 1; lo <= 10; lo++) {
+      const present = [];
+      for (let v = lo; v <= lo + 4; v++) if (has(v)) present.push(v);
+      if (present.length !== 4) continue;
+      const idx = present.map((v) => byValue[v]);
+      if (new Set(idx).size !== 4) continue; // an Ace counted at both ends
+      const run = present[3] - present[0] === 3;
+      // Open-ended: 4 in a row that can be completed at either end (not
+      // A-2-3-4 or J-Q-K-A, which only have one way in).
+      if (run && present[0] >= 2 && present[3] <= 13) return { kind: "openEnded", idx };
+      if (!gutshot) gutshot = { kind: "gutshot", idx };
+    }
+    return gutshot;
+  }
+
   function decideDraw(player, profile) {
     const hand = player.hand;
+    // A made straight or better (straight, flush, full house...) already
+    // beats Trips -- stand pat rather than breaking it up.
+    if (RulesDrawPoker.evaluateHand(hand).category >= HandEvaluator.CATEGORY.STRAIGHT) return [];
     // A Joker is always wild (games.md's "House rule: playing with
     // Jokers") -- keep it regardless of whether it happens to form a
     // natural pair with anything, since a lone Joker isn't its own
@@ -87,8 +123,30 @@ const DrawPokerAIProfiles = (function () {
     for (const c of nonJokerHand) rankCounts[c.rank] = (rankCounts[c.rank] || 0) + 1;
     const groupRanks = Object.keys(rankCounts).filter((r) => rankCounts[r] >= 2);
     const isTwoPair = groupRanks.length === 2 && jokerIdx.length === 0 && groupRanks.every((r) => rankCounts[r] === 2);
+    // Draw-chasing (1.1): this game needs Trips-or-better to win, so a
+    // 4-flush (9 outs, ~19%) or open-ended straight draw (8 outs, ~17%)
+    // reaches a winner more often than drawing 3 to a pair (~13%) or 4 to
+    // a lone high card. Any profile chases those when there's no pair to
+    // protect; with a pair, the loss-averse (lossAversion >= 2) keep it
+    // instead, same endowment psychology as the two-pair case. A gutshot
+    // (4 outs, ~8.5%) is a worse bet than the pair, so only the loose
+    // archetypes with a drawChaseRate (Live Wire, Subversive) sometimes
+    // take it anyway. No profile argument keeps the original behavior.
+    const hasTripsOrBetter = Object.values(rankCounts).some((n) => n >= 3);
+    let chaseIdx = null;
+    if (profile && jokerIdx.length === 0 && !hasTripsOrBetter && groupRanks.length <= 1) {
+      const draw = findFourCardDraw(hand);
+      const hasPair = groupRanks.length === 1;
+      if (draw && draw.kind !== "gutshot" && (!hasPair || !(profile.lossAversion >= 2))) {
+        chaseIdx = draw.idx;
+      } else if (draw && draw.kind === "gutshot" && Math.random() < (profile.drawChaseRate || 0)) {
+        chaseIdx = draw.idx;
+      }
+    }
     let keepIdx;
-    if (isTwoPair && profile && !(profile.lossAversion >= 2)) {
+    if (chaseIdx) {
+      keepIdx = chaseIdx;
+    } else if (isTwoPair && profile && !(profile.lossAversion >= 2)) {
       const higherRank = groupRanks.reduce((a, b) => (Deck.RANK_VALUES[a] >= Deck.RANK_VALUES[b] ? a : b));
       keepIdx = hand.map((c, i) => (c.rank === higherRank ? i : -1)).filter((i) => i >= 0);
     } else if (groupRanks.length) {
@@ -109,5 +167,5 @@ const DrawPokerAIProfiles = (function () {
     return discardIdx;
   }
 
-  return { decideBet, decideDraw };
+  return { decideBet, decideDraw, findFourCardDraw };
 })();
