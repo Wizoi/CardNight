@@ -73,6 +73,13 @@ const TableNight = (function () {
   // way autoPickForAI's own one-shot quip isn't either.
   let lastReactionQuip = null;
   let reactionQuipSeq = 0;
+  // Achievements (1.1): the most recent batch of newly-earned ids, for the
+  // UI's toast (seq lets it tell a new batch from one already shown), and
+  // the human's net at the end of the previous hand, so a hand's own gain
+  // isn't inflated by a rebuy in between. null = unknown (just resumed).
+  let lastAchievementEvent = null;
+  let achievementSeq = 0;
+  let lastHumanNetForAchievements = null;
   const REACT_BIG_WIN_THRESHOLD_CHIPS = 8; // $2.00 at the default 25-cent chip
   // Reuses the exact same "significant loss" bar Storm's own tilt trigger
   // already established (#3) -- one consistent definition of "that was a
@@ -295,6 +302,8 @@ const TableNight = (function () {
   // resumeFrom set instead of calling startFirstHand/dealNextHand.
   function restore(saved, updateCallback) {
     nightActive = true;
+    lastAchievementEvent = null;
+    lastHumanNetForAchievements = null;
     onUpdate = updateCallback || (() => {});
     dealMode = saved.dealMode;
     settings = saved.settings;
@@ -434,6 +443,8 @@ const TableNight = (function () {
     lastReactionQuip = null;
     reactionQuipSeq = 0;
     bigRaiseReactedHand = null;
+    lastAchievementEvent = null;
+    lastHumanNetForAchievements = 0;
     cutForDealState = null;
     activeGameId = null;
     activeVariantChoices = null;
@@ -622,11 +633,74 @@ const TableNight = (function () {
     return reactionQuip;
   }
 
+  function publishAchievements(ids) {
+    if (!ids || !ids.length) return;
+    achievementSeq += 1;
+    lastAchievementEvent = { id: achievementSeq, ids };
+  }
+
+  // Builds the "what just happened" context Achievements.evaluateHand needs
+  // from the finished hand's own state. Never allowed to break a hand:
+  // any failure just skips achievements for it.
+  function recordAchievementsForHand(result) {
+    if (typeof Achievements === "undefined") return;
+    try {
+      const human = getHuman();
+      const gvs = activeOrchestrator && activeOrchestrator.getViewState ? activeOrchestrator.getViewState() : null;
+      const state = gvs && gvs.state;
+      const dealt = state && state.players ? state.players : players;
+      const humanInHand = dealt.find((p) => p.id === human.id) || null;
+      const ids = (arr) => (Array.isArray(arr) ? arr : []);
+      const results = (state && state.results) || {};
+      const highIds = ids(state && state.highWinnerIds).concat(ids(results.highWinners));
+      const lowIds = ids(state && state.lowWinnerIds).concat(ids(results.lowWinners));
+      const winners = new Set(
+        [result.winnerId, state && state.winnerId]
+          .concat(ids(state && state.winnerIds), ids(state && state.outrightWinnerIds), ids(results.winnerIds), highIds, lowIds)
+          .filter(Boolean)
+      );
+      const humanWon = winners.has(human.id);
+      const wonHighAndLow = highIds.includes(human.id) && lowIds.includes(human.id);
+      const entry = GameRegistry.get(activeGameId);
+      const category = entry ? entry.category : null;
+      const netNow = ChipEconomy.netDollars(human.wallet);
+      const gainDollars = lastHumanNetForAchievements == null ? 0 : netNow - lastHumanNetForAchievements;
+      lastHumanNetForAchievements = netNow;
+      const stays = state && state.stayDecisions ? Object.values(state.stayDecisions).filter((v) => v === true).length : 0;
+      const handCards = (humanInHand && humanInHand.hand) || [];
+
+      const progress = Achievements.load();
+      const earned = Achievements.evaluateHand(progress, {
+        nightId,
+        gameId: activeGameId,
+        gameCategory: category,
+        humanDealt: !!humanInHand,
+        humanWon,
+        gainDollars,
+        nightNetDollars: netNow,
+        bestHand: humanWon ? Achievements.bestHandFor(activeGameId, state, humanInHand) : null,
+        foldOut: humanWon && dealt.filter((p) => p.id !== human.id).every((p) => p.folded),
+        boughtWild: handCards.some((c) => c && c.bought && (c.rank === "3" || c.rank === "9")),
+        wonHighAndLow,
+        kitchenSink: activeGameId === "sevenTwentySeven" && humanWon && (results.kitchenSink || wonHighAndLow),
+        loneWolf: category === "Guts" && humanWon && stays === 1 && !!(state && state.stayDecisions && state.stayDecisions[human.id]),
+        opponentPersonIds: dealt.filter((p) => !p.isHuman && p.tablePersonId).map((p) => p.tablePersonId),
+        allGameIds: GameRegistry.list().map((g) => g.id),
+        allCategories: [...new Set(GameRegistry.list().map((g) => g.category))],
+      });
+      Achievements.save(progress);
+      publishAchievements(earned);
+    } catch (e) {
+      // achievements are a nicety -- never let them break a hand
+    }
+  }
+
   function onHandComplete(result) {
     nightHandsPlayed += 1;
     if (result.winnerId) {
       handsWonByPlayerId[result.winnerId] = (handsWonByPlayerId[result.winnerId] || 0) + 1;
     }
+    recordAchievementsForHand(result);
     const reactionQuip = recordHandOutcomes(result.winnerId);
     if (reactionQuip) {
       reactionQuipSeq += 1;
@@ -885,6 +959,22 @@ const TableNight = (function () {
   function cashOut() {
     ChipEconomy.cashOut(getHuman().wallet);
     recordDayProgress();
+    if (typeof Achievements !== "undefined") {
+      try {
+        const wallet = getHuman().wallet;
+        const progress = Achievements.load();
+        const earned = Achievements.evaluateNightEnd(progress, {
+          nightId,
+          netDollars: ChipEconomy.netDollars(wallet),
+          rebuys: wallet.rebuys.length,
+          handsPlayed: nightHandsPlayed,
+        });
+        Achievements.save(progress);
+        publishAchievements(earned);
+      } catch (e) {
+        // never let achievements break cashing out
+      }
+    }
     nightActive = false;
     clearSnapshot();
     notify();
@@ -918,6 +1008,7 @@ const TableNight = (function () {
       gameList: GameRegistry.list(),
       orchestratorViewState: activeOrchestrator ? activeOrchestrator.getViewState() : null,
       lastReactionQuip,
+      lastAchievementEvent,
     };
   }
 

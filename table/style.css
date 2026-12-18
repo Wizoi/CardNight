@@ -5834,3 +5834,106 @@ html[data-ui-scale="1.45"] .seat-cards .card + .card {
 
 
 
+
+/* ============================================================================
+   Achievements (1.1)
+   ============================================================================ */
+
+#achievements-view {
+  max-width: 820px;
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  background: radial-gradient(circle at top, var(--felt-light), var(--felt-dark));
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+#achievements-view[hidden],
+#achievement-toast[hidden] {
+  display: none;
+}
+
+#achievements-summary {
+  margin: 0 0 1rem;
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+#achievements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.achievement-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.achievement-card.earned {
+  border-color: var(--gold);
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.achievement-card.locked {
+  opacity: 0.6;
+}
+
+.achievement-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.achievement-name {
+  font-weight: 700;
+}
+
+.achievement-desc,
+.achievement-when {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.achievement-when {
+  color: var(--gold-soft);
+  margin-top: 0.2rem;
+}
+
+#achievement-toast {
+  position: fixed;
+  left: 50%;
+  /* Top, not bottom: the bottom of the screen is where the action
+     buttons live, and a toast there would sit over them mid-hand. */
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  max-width: min(92vw, 420px);
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: #1d140e;
+  border: 2px solid var(--gold);
+  color: #fff5e1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: achievement-toast-in 0.3s ease-out;
+  pointer-events: none;
+}
+
+.achievement-toast-icon {
+  font-size: 1.8rem;
+}
+
+@keyframes achievement-toast-in {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

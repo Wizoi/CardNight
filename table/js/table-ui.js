@@ -14,6 +14,62 @@
   const el = {};
   let lastViewState = null;
   let historyReturnView = "table"; // where "Back" from History goes -- wherever it was opened from
+  let achievementsReturnView = "table"; // same idea for the Achievements screen
+
+  // --- Achievements (1.1) ---
+  function renderAchievements() {
+    if (typeof Achievements === "undefined" || !el.achievementsList) return;
+    const progress = Achievements.load();
+    const earnedCount = Achievements.DEFS.filter((d) => progress.earned[d.id]).length;
+    el.achievementsSummary.textContent = `${earnedCount} of ${Achievements.DEFS.length} earned`;
+    el.achievementsList.innerHTML = Achievements.DEFS.map((d) => {
+      const at = progress.earned[d.id];
+      const when = at ? new Date(at).toLocaleDateString() : "";
+      return `<div class="achievement-card ${at ? "earned" : "locked"}">
+        <div class="achievement-icon" aria-hidden="true">${at ? d.icon : "🔒"}</div>
+        <div class="achievement-text">
+          <div class="achievement-name">${escapeHtmlForAchievements(d.name)}</div>
+          <div class="achievement-desc">${escapeHtmlForAchievements(d.desc)}</div>
+          ${at ? `<div class="achievement-when">Earned ${when}</div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+  }
+  function escapeHtmlForAchievements(text) {
+    return String(text).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+  }
+  function openAchievements(returnTo) {
+    achievementsReturnView = returnTo;
+    el.achievementsBackBtn.textContent = returnTo === "setup" ? "Back to setup" : "Back to table";
+    renderAchievements();
+    showView("achievements");
+  }
+
+  // One toast at a time; a batch earned together queues up behind it.
+  let lastShownAchievementEventId = 0;
+  const achievementToastQueue = [];
+  let achievementToastTimer = null;
+  function queueAchievementToasts(event) {
+    if (!event || event.id === lastShownAchievementEventId || typeof Achievements === "undefined") return;
+    lastShownAchievementEventId = event.id;
+    for (const id of event.ids) {
+      const d = Achievements.def(id);
+      if (d) achievementToastQueue.push(d);
+    }
+    showNextAchievementToast();
+  }
+  function showNextAchievementToast() {
+    if (achievementToastTimer || !el.achievementToast) return;
+    const d = achievementToastQueue.shift();
+    if (!d) return;
+    el.achievementToast.innerHTML = `<span class="achievement-toast-icon" aria-hidden="true">${d.icon}</span><span><strong>Achievement unlocked:</strong> ${escapeHtmlForAchievements(d.name)}<br><small>${escapeHtmlForAchievements(d.desc)}</small></span>`;
+    el.achievementToast.hidden = false;
+    achievementToastTimer = setTimeout(() => {
+      el.achievementToast.hidden = true;
+      achievementToastTimer = null;
+      setTimeout(showNextAchievementToast, 250);
+    }, 3500);
+  }
   const SETUP_PREFS_KEY = "cardnight.table.setupPrefs.v1";
   const SEAT_ASSIGNMENTS_KEY = "cardnight.table.seatAssignments.v1";
   const MAX_AI_SEATS = 7; // 8-player table has 7 AI seats, the most any table size needs
@@ -88,6 +144,13 @@
     el.setupView = document.getElementById("setup-view");
     el.tableView = document.getElementById("table-view");
     el.historyView = document.getElementById("history-view");
+    el.achievementsView = document.getElementById("achievements-view");
+    el.achievementsList = document.getElementById("achievements-list");
+    el.achievementsSummary = document.getElementById("achievements-summary");
+    el.achievementsBackBtn = document.getElementById("achievements-back-btn");
+    el.achievementsBtn = document.getElementById("achievements-btn");
+    el.setupAchievementsBtn = document.getElementById("setup-achievements-btn");
+    el.achievementToast = document.getElementById("achievement-toast");
     el.lifetimeSummary = document.getElementById("lifetime-summary");
     el.cutForDealView = document.getElementById("cutfordeal-view");
     el.pickerView = document.getElementById("picker-view");
@@ -177,6 +240,7 @@
     el.setupView.hidden = name !== "setup";
     el.tableView.hidden = name !== "table";
     el.historyView.hidden = name !== "history";
+    if (el.achievementsView) el.achievementsView.hidden = name !== "achievements";
     el.cutForDealView.hidden = name !== "cutfordeal";
     el.pickerView.hidden = name !== "picker";
     if (name === "setup" && el.resumeBanner) {
@@ -387,6 +451,10 @@
     }
     if (currentView === "history") {
       showView(historyReturnView);
+      return;
+    }
+    if (currentView === "achievements") {
+      showView(achievementsReturnView);
       return;
     }
     if (currentView === "picker" || currentView === "cutfordeal") {
@@ -1461,6 +1529,7 @@
   function render(vs) {
     lastViewState = vs;
     renderHeader(vs);
+    if (vs.lastAchievementEvent) queueAchievementToasts(vs.lastAchievementEvent);
 
     const gvs = vs.orchestratorViewState;
     if (gvs) {
@@ -1867,6 +1936,9 @@
       renderRegulars({ history });
     });
     el.backToTableBtn.addEventListener("click", () => showView(historyReturnView));
+    if (el.achievementsBtn) el.achievementsBtn.addEventListener("click", () => openAchievements("table"));
+    if (el.setupAchievementsBtn) el.setupAchievementsBtn.addEventListener("click", () => openAchievements("setup"));
+    if (el.achievementsBackBtn) el.achievementsBackBtn.addEventListener("click", () => showView(achievementsReturnView));
     el.exportHistoryBtn.addEventListener("click", () => TableNight.exportHistory());
 
     el.setupTutorialBtn.addEventListener("click", () => Tutorial.open());
