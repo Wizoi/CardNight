@@ -189,7 +189,7 @@
     if (modal) modal.hidden = true;
   }
 
-  function promptExitToMainScreen() {
+  function ensureExitPromptModal() {
     let modal = document.getElementById("exit-prompt-modal");
     if (!modal) {
       modal = document.createElement("div");
@@ -214,10 +214,80 @@
           closeExitPromptModal();
           TableNight.cashOut();
           showView("setup");
+          return;
+        }
+        if (e.target.closest("[data-exit-modal-quit]")) {
+          closeExitPromptModal();
+          exitAppNow();
         }
       });
     }
+    return modal;
+  }
 
+  // Tester feedback: "Pressing Back on the main screen exits immediately,
+  // without any confirmation" -- with an option to turn the confirmation
+  // off. Stored on its own key (not inside setup prefs, which are only
+  // written on "Sit down") so the toggle takes effect the moment it's
+  // changed. Default on: a missing or unreadable value means "ask".
+  const CONFIRM_EXIT_KEY = "cardnight.table.confirmExit.v1";
+
+  function confirmExitEnabled() {
+    try {
+      return localStorage.getItem(CONFIRM_EXIT_KEY) !== "off";
+    } catch (err) {
+      return true;
+    }
+  }
+
+  function setConfirmExitEnabled(enabled) {
+    try {
+      localStorage.setItem(CONFIRM_EXIT_KEY, enabled ? "on" : "off");
+    } catch (err) {
+      console.error("Failed to save exit-confirmation setting", err);
+    }
+  }
+
+  function exitAppNow() {
+    const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (AppPlugin) AppPlugin.exitApp();
+  }
+
+  // Back pressed on the setup screen (the app's top level). Nothing is lost
+  // by exiting here -- a live night is already saved for "Resume" -- so this
+  // is a plain yes/no, not the table's save-or-cash-out choice.
+  function promptExitApp() {
+    if (!confirmExitEnabled()) {
+      exitAppNow();
+      return;
+    }
+    const modal = ensureExitPromptModal();
+    const resumeNote = TableNight.hasSavedSnapshot()
+      ? "Your night in progress stays saved, so you can resume it next time."
+      : "";
+    modal.innerHTML = `
+      <div class="exit-prompt-card">
+        <div class="exit-prompt-header">
+          <h2 id="exit-modal-title">Exit Luck of the Deal?</h2>
+          ${resumeNote ? `<p class="exit-prompt-sub">${resumeNote}</p>` : ""}
+        </div>
+        <div class="exit-prompt-options">
+          <button type="button" class="exit-option-btn exit-option-cashout" data-exit-modal-quit>
+            <span class="exit-opt-icon">🚪</span>
+            <span class="exit-opt-body"><strong>Yes, exit</strong></span>
+          </button>
+        </div>
+        <div class="exit-prompt-footer">
+          <button type="button" class="btn-action-call exit-cancel-btn" data-exit-modal-cancel>↩️ No, stay</button>
+        </div>
+        <p class="exit-prompt-sub">You can turn this question off on the main screen.</p>
+      </div>
+    `;
+    modal.hidden = false;
+  }
+
+  function promptExitToMainScreen() {
+    const modal = ensureExitPromptModal();
     const vs = lastViewState || (typeof TableNight !== "undefined" ? TableNight.getViewState() : null);
     const human = vs && vs.players ? vs.players.find((p) => p.isHuman) : null;
     const chipsDollars = human && human.wallet ? ChipEconomy.chipsToDollars(human.wallet.chips) : 0;
@@ -329,10 +399,9 @@
       return;
     }
     // currentView === "setup", the true top level -- nothing open, nothing
-    // to step back to. A single back press here exits, matching normal
-    // Android root-screen behavior.
-    const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-    if (AppPlugin) AppPlugin.exitApp();
+    // to step back to. Asks before exiting unless the player turned that
+    // off (see promptExitApp).
+    promptExitApp();
   }
 
   // Tester-feedback request: a "Share App" option so a player who enjoys a
@@ -423,6 +492,15 @@
     const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
     if (!isNative || !AppPlugin) return; // web deployment (GitHub Pages) -- no native back button to wire
     AppPlugin.addListener("backButton", handleHardwareBack);
+    // The exit-confirmation toggle only means anything where there's a
+    // hardware back button, so it's only shown on native builds.
+    const toggleRow = document.getElementById("setup-confirm-exit-row");
+    const toggle = document.getElementById("setup-confirm-exit");
+    if (toggleRow && toggle) {
+      toggleRow.hidden = false;
+      toggle.checked = confirmExitEnabled();
+      toggle.addEventListener("change", () => setConfirmExitEnabled(toggle.checked));
+    }
   }
 
   function playStyleBadge(archetypeId) {

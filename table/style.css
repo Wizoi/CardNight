@@ -534,6 +534,26 @@ input::placeholder {
   margin: 0.5rem 0 0;
 }
 
+#setup-confirm-exit-row {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--gold-soft);
+}
+
+#setup-confirm-exit-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#setup-confirm-exit-row input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .link-style-btn {
   width: 100%;
   display: flex;
