@@ -345,6 +345,7 @@ It doesn't fit games that already have a dedicated wildcard scheme baked in — 
 Chip denominations and betting limits are set by the dealer for each hand — no fixed rule across the whole group. For example gameplay, we're using these as the defaults:
 
 - **Chips:** 25-cent chips. No limit on total chips a player can hold — players can buy more if they're running low.
+- **No all-in:** A player who can't cover a bet can't call "all-in" for whatever they have left. They either buy more chips and call in full, or fold. This applies to every game, including the uncapped hold'em variants.
 - **Standard betting (most games):** 50-cent ante, 25-cent raise increment, $2 max bet per person.
 - **Guts games** (Deeper Double Screw; 3 Buy 5 / 5 Buy 5): Ante only — no raise/max-bet structure applies. The pot escalates hand over hand: any player who loses a hand (including losing against a dummy hand) must match the lost pot to play the next hand. This only ends once a single player bets and wins outright.
 - **Wild in Your Hand:** The one Guts game with real betting rounds before the declare — 3 flat 50¢-or-fold rounds (matching the ante, no raising), then the usual simultaneous in/out declare. Its escalation is also gentler than the rest of the family: a declare-stage loser matches just the ante pool (everyone's ante added together) for the next hand, not the whole pot (see that entry).
