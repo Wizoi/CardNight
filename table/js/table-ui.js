@@ -592,7 +592,11 @@
     el.rosterSearch.value = rosterFilters.search;
     renderRosterGrid();
     el.rosterModal.hidden = false;
-    el.rosterSearch.focus();
+    // Focus the search box only with a real keyboard. On a touch screen,
+    // focusing it pops the on-screen keyboard over half the roster before
+    // the player has even looked at it (seen on an Android emulator).
+    const touchOnly = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (!touchOnly) el.rosterSearch.focus();
   }
 
   function closeRosterModal() {

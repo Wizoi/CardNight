@@ -552,6 +552,7 @@ input::placeholder {
 #setup-confirm-exit-row input {
   width: 1.15rem;
   height: 1.15rem;
+  accent-color: var(--gold-soft);
 }
 
 .link-style-btn {
