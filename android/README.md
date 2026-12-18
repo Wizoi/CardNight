@@ -205,6 +205,8 @@ production and both closed tracks excludes Algeria, Iran, Libya, Qatar,
 South Korea, Yemen and "Rest of World" (covers Syria), per Play's
 2026-11-25 simulated-gambling market restriction.
 
+**versionCode 9 / versionName 1.1 (2026-12-18)**: achievements, edge-to-edge display, Send feedback, the Back-exit confirmation, Pair of Jacks draw-chasing AI, the phone board layout, and the tap-through guard. Uploaded as a production draft (`publishReleaseBundle --track production --release-status draft`), then switched to `completed` with a direct Android Publisher API `tracks.update` + `edits.commit` (a one-off script, not committed), which sent it to review without a Console click. Same country targeting as 1.0, re-checked through the API.
+
 **Still manual, not automatable through this plugin**: adding testers to
 any track. That's a Play Console UI action (Testing -> [track] -> Testers
 tab -> create an email list -> add tester emails -> share the generated
